@@ -5,7 +5,7 @@
     <link>https://www.local083.org</link>
     <description>Upcoming events from SEIU Local 503 at Oregon State University.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 19 Nov 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 08:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.local083.org/events/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Membership Meeting</title>
@@ -669,6 +669,14 @@
       <guid isPermaLink="false">event:2026-11-19:OSU Membership Meeting</guid>
       <description>Celebrate our contract win and talk about the changes facing higher education. Join Local 083 on November 19, noon–1 p.m. Pacific, in MU 211 or on Zoom. | Date: 2026-11-19 | Time: Noon–1 p.m. Pacific | Location: Memorial Union room 211, or Zoom</description>
       <pubDate>Thu, 19 Nov 2026 08:00:00 GMT</pubDate>
+      <category>Membership Meeting</category>
+    </item>
+    <item>
+      <title>OSU Membership Meeting</title>
+      <link>https://www.local083.org/events/2026-12-17-OSU-Membership-Meeting.html</link>
+      <guid isPermaLink="false">event:2026-12-17:OSU Membership Meeting</guid>
+      <description>Join our SEIU Local 083 membership meeting on Thursday, December 17, noon–1 p.m. Pacific, in Memorial Union room 211 or on Zoom. | Date: 2026-12-17 | Time: Noon–1 p.m. Pacific | Location: Memorial Union room 211, or Zoom</description>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 GMT</pubDate>
       <category>Membership Meeting</category>
     </item>
   </channel>

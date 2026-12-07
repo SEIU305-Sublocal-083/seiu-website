@@ -1,6 +1,29 @@
 {
-  "asOf": "2026-11-16",
+  "asOf": "2026-12-07",
   "events": [
+    {
+      "date": "2026-12-17",
+      "publishedAt": "2026-12-07",
+      "time": "Noon–1 p.m. Pacific",
+      "title": "OSU Membership Meeting",
+      "description": "Join our SEIU Local 083 membership meeting on Thursday, December 17, noon–1 p.m. Pacific, in Memorial Union room 211 or on Zoom.",
+      "type": "Membership Meeting",
+      "url": "/events/2026-12-17-OSU-Membership-Meeting.html",
+      "featured": true,
+      "location_detail": "Memorial Union room 211, or Zoom",
+      "schema_location_name": "Memorial Union room 211",
+      "location_address": {
+        "streetAddress": "2501 SW Jefferson Way",
+        "addressLocality": "Corvallis",
+        "addressRegion": "OR",
+        "postalCode": "97331",
+        "addressCountry": "US"
+      },
+      "schema_start_date": "2026-12-17T12:00:00-08:00",
+      "schema_end_date": "2026-12-17T13:00:00-08:00",
+      "virtual_url": "https://seiu503-org.zoom.us/j/88913984360?pwd=eQGLGnSixISgohaalQFLDUhboUkUcR.1",
+      "calendar_link": "/events/ical/2026-12-17-OSU-Membership-Meeting.ics"
+    },
     {
       "date": "2026-11-19",
       "time": "Noon–1 p.m. Pacific",

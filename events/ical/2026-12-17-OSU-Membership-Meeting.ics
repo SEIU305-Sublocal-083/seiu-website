@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Local 083//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:20261217-osu-membership-meeting@local083.org
+DTSTAMP:20261207T160000Z
+DTSTART:20261217T200000Z
+DTEND:20261217T210000Z
+SUMMARY:OSU Membership Meeting
+LOCATION:Memorial Union room 211\, Oregon State University\; or Zoom
+DESCRIPTION:Join our SEIU Local 083 membership meeting.\nZoom: https://seiu
+ 503-org.zoom.us/j/88913984360?pwd=eQGLGnSixISgohaalQFLDUhboUkUcR.1
+URL:https://www.local083.org/events/2026-12-17-OSU-Membership-Meeting.html
+END:VEVENT
+END:VCALENDAR

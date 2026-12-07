@@ -5,8 +5,16 @@
     <link>https://www.local083.org</link>
     <description>Combined news and event updates from SEIU Local 503 at Oregon State University.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 24 Nov 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 08:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.local083.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>[Event] OSU Membership Meeting</title>
+      <link>https://www.local083.org/events/2026-12-17-OSU-Membership-Meeting.html</link>
+      <guid isPermaLink="false">event:2026-12-17:OSU Membership Meeting:combined</guid>
+      <description>Join our SEIU Local 083 membership meeting on Thursday, December 17, noon–1 p.m. Pacific, in Memorial Union room 211 or on Zoom. | Date: 2026-12-17 | Time: Noon–1 p.m. Pacific | Location: Memorial Union room 211, or Zoom</description>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Membership Meeting</category>
+    </item>
     <item>
       <title>[News] Oregon’s HB 4124 public higher education survey</title>
       <link>https://www.local083.org/news/2026-11-24-oregon-hb-4124-survey.html</link>

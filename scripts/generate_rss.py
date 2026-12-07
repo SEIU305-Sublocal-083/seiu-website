@@ -165,7 +165,7 @@ def build_event_items(events_data: List[dict]) -> List[dict]:
                 "title": event.get("title", "Untitled Event"),
                 "link": link,
                 "description": description,
-                "pub_date": parse_date(event.get("date")),
+                "pub_date": parse_date(event.get("publishedAt") or event.get("date")),
                 "guid": event_guid,
                 "guid_is_permalink": False,
                 "categories": [event.get("type", "Event")] if event.get("type") else ["Event"],
