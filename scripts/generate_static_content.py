@@ -412,7 +412,7 @@ def render_glance(events: list[dict], month: int) -> str:
     for event in events[:2]:
         date = date_value(event["date"])
         rows.append(f'''                        <div class="glance-date {event_class(event.get('type', ''))}">
-                            <strong>{date.day}</strong><div class="glance-date-copy"><small>{esc(date.strftime('%a'))} · {esc(calendar.month_name[month])}</small><span>{event_icon(event.get('type', ''))} {esc(event.get('type') or event['title'])}</span></div>
+                            <strong>{date.day}</strong><div class="glance-date-copy"><small>{esc(date.strftime('%a'))} · {esc(calendar.month_name[month])}</small><span>{event_icon(event.get('type', ''))} <a href="{esc(event['url'])}">{esc(event['title'])}</a></span></div>
                         </div>''')
     if len(events) > 2:
         rows.append(f'                        <span class="glance-more">+{len(events) - 2} more in the calendar</span>')
