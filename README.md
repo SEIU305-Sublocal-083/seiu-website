@@ -196,7 +196,7 @@ python3 scripts/site_quality_check.py --strict-placeholders
 
 *   No placeholders, TODOs, or dummy links.
 *   Canonical + OG + Twitter URLs aligned to final production URL.
-*   JSON-LD includes `Organization`, `WebSite`, and `WebPage` (plus `Event` on event pages).
+*   JSON-LD includes `Organization`, `WebSite`, and `WebPage`. Use [Google Event markup](https://developers.google.com/search/docs/appearance/structured-data/event) on individual pages for upcoming in-person or hybrid events open to the general public. Use confirmed images, admission and performer details where applicable. Remove the `Event` node when archiving the announcement.
 *   Internal links and asset paths resolve.
 *   Voice uses \"our union\" framing (never othering language).
 

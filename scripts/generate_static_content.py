@@ -432,61 +432,18 @@ def update_news_graph(graph: list[dict], news: list[dict]) -> None:
     ]
 
 
-def event_schema(event: dict) -> dict | None:
-    location = event.get("location_detail", "").strip()
-    if (
-        not location
-        or "details coming soon" in location.lower()
-        or not event.get("schema_end_date")
-        or not (event.get("location_address") or event.get("virtual_url"))
-    ):
-        return None
-
-    url = f"{BASE_URL}{event['url']}"
-    schema = {
-        "@type": "Event",
-        "@id": f"{url}#event",
-        "name": event["title"],
-        "description": event.get("description", ""),
-        "startDate": event.get("schema_start_date", event["date"]),
-        "eventStatus": "https://schema.org/EventScheduled",
-        "url": url,
-        "organizer": {"@id": f"{BASE_URL}#organization"},
-        "location": {
-            "@type": "Place",
-            "name": event.get("schema_location_name", location),
-        },
-    }
-    schema["endDate"] = event["schema_end_date"]
-    if event.get("location_address"):
-        schema["location"]["address"] = {
-            "@type": "PostalAddress",
-            **event["location_address"],
-        }
-    if event.get("virtual_url"):
-        virtual = {"@type": "VirtualLocation", "url": event["virtual_url"]}
-        if event.get("location_address"):
-            schema["location"] = [schema["location"], virtual]
-            schema["eventAttendanceMode"] = "https://schema.org/MixedEventAttendanceMode"
-        else:
-            schema["location"] = virtual
-            schema["eventAttendanceMode"] = "https://schema.org/OnlineEventAttendanceMode"
-    return schema
-
-
 def update_events_graph(graph: list[dict], events: list[dict]) -> None:
     graph[:] = [item for item in graph if item.get("@type") != "Event"]
-    item_list = next((item for item in graph if item.get("@type") == "ItemList"), None)
+    list_id = f"{BASE_URL}/events.html#event-list"
+    item_list = next((item for item in graph if item.get("@id") == list_id), None)
     if item_list is None:
-        item_list = {"@type": "ItemList", "@id": f"{BASE_URL}/events.html#event-list"}
+        item_list = {"@type": "ItemList", "@id": list_id}
         graph.append(item_list)
-    schemas = [schema for event in events if (schema := event_schema(event)) is not None]
-    item_list["numberOfItems"] = len(schemas)
+    item_list["numberOfItems"] = len(events)
     item_list["itemListElement"] = [
-        {"@type": "ListItem", "position": position, "item": {"@id": schema["@id"]}}
-        for position, schema in enumerate(schemas, 1)
+        {"@type": "ListItem", "position": position, "name": event["title"], "url": f"{BASE_URL}{event['url']}"}
+        for position, event in enumerate(events, 1)
     ]
-    graph.extend(schemas)
 
 
 def update_home_graph(graph: list[dict], news: list[dict], events: list[dict]) -> None:

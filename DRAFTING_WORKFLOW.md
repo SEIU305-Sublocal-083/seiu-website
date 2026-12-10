@@ -77,7 +77,7 @@ GitHub Actions reruns the build and fails if these committed artifacts are stale
    - canonical
    - OG tags
    - Twitter tags
-   - JSON-LD (`Organization`, `WebSite`, `WebPage`, plus `Event` when relevant)
+   - JSON-LD (`Organization`, `WebSite`, `WebPage`, plus `Event` for upcoming in-person or hybrid events open to the general public)
 2. All internal links resolve.
 3. Mobile layout and sticky header behavior are intact.
 4. No placeholder content remains.
