@@ -10,7 +10,7 @@ This workflow defines how Local 083 pages move from first draft to production.
 ## Phase 1: Draft in `test-pages/`
 1. Copy the closest template from `/templates/` (events, news, minutes, marketing, misc) into `test-pages/`.
 2. Build complete draft content there first.
-3. Keep draft URL out of production navigation.
+3. Keep draft pages and their news records in `test-pages/` until approval. Review them locally. GitHub Pages excludes this directory through `_config.yml`. Files committed to this public repository are still readable on GitHub. Keep confidential material outside the repository.
 4. Use union-first voice: speak as "our union," never as an outside entity.
 
 ## Phase 2: Content and QA Review
@@ -42,7 +42,7 @@ scripts/promote_page.sh test-pages/my-draft.html events 2026-04-12-rally.html
 
 ## Phase 4: Update Data and Index Sources
 1. If publishing an event page, update `events/events.json`.
-2. If publishing a news page, update `news/news.json`.
+2. If publishing a news page, update `news/news.json`. Anyone can read this file directly. Use `scheduled` only for approved stories ready for automatic release.
 3. If event has calendar support, add/update corresponding file in `events/ical/` and reference it.
 4. Treat the JSON and generated listings as one change: the source data and rebuilt static files belong in the same commit.
 

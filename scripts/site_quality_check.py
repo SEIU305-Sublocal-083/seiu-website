@@ -15,13 +15,14 @@ from typing import Iterable
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
-from public_pages import public_html_paths
+from public_pages import is_excluded_html, public_html_paths
 
 ROOT = Path(__file__).resolve().parent.parent
 OREGON_TZ = ZoneInfo("America/Los_Angeles")
 
 # Keep this list narrow to avoid noisy false positives.
 PLACEHOLDER_PATTERNS = (
+    re.compile(r"Draft for internal review|<title>[^<]*\(Draft\)", re.IGNORECASE),
     re.compile(r"\blorem ipsum\b", re.IGNORECASE),
     re.compile(r"\bTODO\b"),
     re.compile(r"\bTBD\b"),
@@ -116,7 +117,15 @@ def candidate_paths(path: Path) -> Iterable[Path]:
 
 
 def path_exists(path: Path) -> bool:
-    return any(candidate.is_file() for candidate in candidate_paths(path))
+    for candidate in candidate_paths(path):
+        if not candidate.is_file():
+            continue
+        if candidate.suffix == ".html":
+            resolved = candidate.resolve()
+            if resolved.is_relative_to(ROOT) and is_excluded_html(resolved.relative_to(ROOT)):
+                continue
+        return True
+    return False
 
 
 def check_html_links(pages: list[Path]) -> list[Issue]:
@@ -232,6 +241,9 @@ def check_news_json() -> list[Issue]:
         if not isinstance(status, str) or status not in VALID_NEWS_STATUSES:
             issues.append(Issue("ERROR", source, f"Invalid news status: {status!r}"))
             continue
+
+        if status in {"draft", "review"}:
+            issues.append(Issue("ERROR", source, "Keep draft and review records in test-pages, outside the public news file"))
 
         created_at = parse_ymd(item.get("createdAt"))
         published_at = parse_ymd(item.get("publishedAt"))

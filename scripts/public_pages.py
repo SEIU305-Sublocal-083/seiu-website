@@ -19,14 +19,17 @@ EXCLUDED_DIRS = {
     ".git",
     ".github",
     ".tmp",
+    "_site",
     "jules-scratch",
     "marketing",
     "node_modules",
     "output",
     "review-images",
+    "scripts",
     "slides",
     "templates",
     "test-pages",
+    "tests",
     "tmp",
     "welcome",
 }
@@ -58,11 +61,15 @@ def default_url(path: Path, root: Path = ROOT) -> str:
     return f"{BASE_URL}/{rel}"
 
 
+def is_excluded_html(relative: Path) -> bool:
+    return relative.name in EXCLUDED_FILES or bool(EXCLUDED_DIRS.intersection(relative.parts))
+
+
 def discover_public_pages(root: Path = ROOT, *, include_404: bool = True) -> list[PublicPage]:
     pages: list[PublicPage] = []
     for path in sorted(root.rglob("*.html")):
         rel = path.relative_to(root)
-        if path.name in EXCLUDED_FILES or any(part in EXCLUDED_DIRS for part in rel.parts):
+        if is_excluded_html(rel):
             continue
         if path.name == "404.html" and not include_404:
             continue

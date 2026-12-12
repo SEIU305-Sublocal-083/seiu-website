@@ -41,6 +41,34 @@ class StaticContentTests(unittest.TestCase):
             {"@type": "ListItem", "position": 2, "name": "Open House", "url": f"{static.BASE_URL}/events/open-house.html"},
         ])
 
+    def test_date_archive_preserves_multiple_dates_for_the_same_page(self):
+        events = [
+            {"title": "Workshop", "url": "/events/workshop.html", "date": day}
+            for day in ("2025-12-15", "2026-01-05", "2026-01-12", "2026-02-02")
+        ]
+        archive = static.render_date_archive(events, "date")
+        self.assertEqual(archive.count('href="/events/workshop.html"'), 4)
+        self.assertEqual(archive.count("<summary>January 2026</summary>"), 1)
+        self.assertLess(archive.index("February 2026"), archive.index("January 2026"))
+        self.assertLess(archive.index("January 2026"), archive.index("December 2025"))
+        self.assertLess(archive.index('datetime="2026-01-12"'), archive.index('datetime="2026-01-05"'))
+        self.assertIn("3 events", archive)
+        self.assertIn("1 event</span>", archive)
+
+    def test_news_archive_only_links_published_stories_and_marks_spanish(self):
+        stories = [
+            {"title": "Salud & <seguridad>", "url": f"/news/es/{status}.html",
+             "language": "es", "publishedAt": "2026-03-01", "status": status}
+            for status in ("review", "draft", "scheduled", "published")
+        ]
+        archive = static.render_date_archive(static.public_news(stories), "publishedAt")
+        self.assertEqual(archive.count("<a "), 1)
+        self.assertIn('href="/news/es/published.html"', archive)
+        self.assertIn('<span lang="es">Salud &amp; &lt;seguridad&gt;</span>', archive)
+        for invalid in ("javascript:alert(1)", "//example.com/story"):
+            with self.assertRaises(ValueError):
+                static.render_date_archive([{**stories[-1], "url": invalid}], "publishedAt")
+
     def test_element_replacement_handles_nested_same_name_tags(self):
         source = '<div id="target"><div>old</div></div><div>after</div>'
         self.assertEqual(
@@ -80,6 +108,7 @@ class StaticContentTests(unittest.TestCase):
                 graph()
                 + '<article id="lead-story">old</article><div id="latest-list">old</div>'
                 + '<span id="latest-count">old</span><p id="results-status">old</p><div id="stories-grid">old</div>'
+                + '<div id="news-by-date"></div>'
                 + '<script>const fallbackNews = [{"old": true}];</script>',
                 encoding="utf-8",
             )
@@ -87,6 +116,7 @@ class StaticContentTests(unittest.TestCase):
                 graph()
                 + '<strong id="intro-count-number">0</strong><span id="intro-count-label">old</span><div id="intro-date-list">old</div>'
                 + '<h2 id="month-label">old</h2><div id="agenda-list">old</div><div id="past-events-list">old</div>'
+                + '<div id="events-by-date"></div>'
                 + '<script>const fallbackEvents = [{"old": true}];</script>',
                 encoding="utf-8",
             )
@@ -103,6 +133,8 @@ class StaticContentTests(unittest.TestCase):
             self.assertEqual(first, second)
             self.assertIn("Published story", first["news.html"])
             self.assertNotIn("Tomorrow", first["news.html"])
+            self.assertIn('href="/news/published.html"', first["news.html"].split('id="news-by-date">')[1])
+            self.assertIn('href="/events/future.html"', first["events.html"].split('id="events-by-date">')[1])
             self.assertIn("CAT Meeting", first["events.html"])
             self.assertIn("July 2026", first["events.html"])
 

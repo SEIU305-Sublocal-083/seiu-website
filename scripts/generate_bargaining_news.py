@@ -22,15 +22,15 @@ NEWS_INDEX = ROOT / "news" / "news.json"
 UI = {
     "en": {
         "skip": "Skip to content",
-        "kicker": "SEIU 503 HIGHER ED BARGAINING UPDATE",
+        "kicker": "SEIU 503 HIGHER ED BARGAINING ARCHIVE",
         "language": "Read in Spanish",
         "published": "Published",
         "by": "By",
         "credit": "Image courtesy of SEIU Local 503.",
-        "cta_heading": "Keep building our power",
-        "cta_body": "Sign the strike pledge, talk with coworkers and follow the bargaining hub for the latest actions and updates.",
-        "pledge": "Sign the strike pledge",
-        "hub": "View the bargaining hub",
+        "cta_heading": "How bargaining ended",
+        "cta_body": "Our bargaining team called off the September 28 strike. Members ratified the contract in October 2026.",
+        "contract": "Read the contract summary",
+        "hub": "See the campaign timeline",
         "source": "Source note",
         "source_body": "This update was originally published by the SEIU 503 Higher Ed Bargaining Team and is republished here in Local 083's news format.",
         "source_link": "View the original bargaining page",
@@ -38,15 +38,15 @@ UI = {
     },
     "es": {
         "skip": "Saltar al contenido",
-        "kicker": "ACTUALIZACIÓN DE NEGOCIACIÓN DE EDUCACIÓN SUPERIOR DE SEIU 503",
+        "kicker": "ARCHIVO DE NEGOCIACIÓN DE EDUCACIÓN SUPERIOR DE SEIU 503",
         "language": "Read in English",
         "published": "Publicado",
         "by": "Por",
         "credit": "Imagen cortesía de SEIU Local 503.",
-        "cta_heading": "Sigamos construyendo nuestro poder",
-        "cta_body": "Firma el compromiso de huelga, habla con tus compañeros y consulta la página de negociación para conocer las acciones y novedades más recientes.",
-        "pledge": "Firmar el compromiso de huelga",
-        "hub": "Ver la página de negociación",
+        "cta_heading": "Cómo terminó la negociación",
+        "cta_body": "Nuestro equipo de negociación canceló la huelga prevista para el 28 de septiembre. En octubre de 2026, la membresía ratificó el contrato.",
+        "contract": "Leer el resumen del contrato en inglés",
+        "hub": "Ver la cronología de la campaña en inglés",
         "source": "Nota sobre la fuente",
         "source_body": "Esta actualización fue publicada originalmente por el equipo de negociación de educación superior de SEIU 503 y se reproduce aquí con el formato de noticias de Local 083.",
         "source_link": "Ver la página original de negociación",
@@ -274,8 +274,8 @@ def render_page(
                     <h2 class="text-2xl md:text-3xl font-bold">{esc(ui['cta_heading'])}</h2>
                     <p class="mt-3 text-text-secondary text-base md:text-lg">{esc(ui['cta_body'])}</p>
                     <div class="mt-5 flex flex-col sm:flex-row gap-3">
-                        <a href="/pledge" class="btn btn-primary" data-ph-event="take_action_click" data-ph-label="Imported Bargaining Update Strike Pledge">{esc(ui['pledge'])}</a>
-                        <a href="/2026-bargaining/" class="btn btn-outline">{esc(ui['hub'])}</a>
+                        <a href="/news/2026-10-16-higher-ed-contract-summary.html" class="btn btn-primary" hreflang="en">{esc(ui['contract'])}</a>
+                        <a href="/strike/#history" class="btn btn-outline" hreflang="en">{esc(ui['hub'])}</a>
                     </div>
                 </section>
 

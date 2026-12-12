@@ -1,0 +1,59 @@
+/* The month lists stay available alongside the enhanced news and calendar views. */
+.archive-link,
+.date-archive a span {
+    color: var(--brand-purple-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: #b7a3df;
+    text-underline-offset: 0.2em;
+}
+
+.date-archive {
+    margin-top: 2rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: white;
+    border: 1px solid #ddd6fe;
+    border-radius: 1.2rem;
+}
+
+.date-archive h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+}
+
+.date-archive details { border-top: 1px solid #e5e7eb; }
+.date-archive details details { margin-left: 1rem; font-size: 0.9375rem; }
+
+.date-archive summary {
+    cursor: pointer;
+    padding: 0.8rem 0.25rem;
+    font-weight: 700;
+    color: var(--brand-purple-dark);
+}
+
+.date-archive summary span {
+    color: var(--text-secondary);
+    margin-left: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.date-archive summary:focus-visible { outline: 3px solid var(--brand-purple); outline-offset: 2px; }
+.date-archive ul { list-style: none; padding: 0; margin: 0 0 0.5rem; }
+.date-archive a {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.date-archive time { color: var(--text-secondary); font-size: 0.85rem; }
+.date-archive a:hover, .date-archive summary:hover { background: #f5f3ff; }
+.archive-link:hover, .date-archive a:hover span { text-decoration-color: currentColor; }
+
+@media (max-width: 35rem) {
+    .date-archive a { grid-template-columns: 1fr; gap: 0.2rem; padding-inline: 0.25rem; }
+}

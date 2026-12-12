@@ -66,6 +66,10 @@ class SyncSiteShellTests(unittest.TestCase):
         self.assertIn("{ capture: true }", updated)
         self.assertIn("data-site-shell-menu-owner", updated)
         self.assertNotIn("Old footer", updated)
+        self.assertIn('href="/"', updated)
+        self.assertIn('href="/action/"', updated)
+        self.assertIn('href="/2026-bargaining/#documents"', updated)
+        self.assertIn("Previous contract, 2022–2026 (PDF)", updated)
         self.assertNotIn('onclick="siteShellToggleMenu(this)"', updated)
 
     def test_adds_canonical_shell_and_handler_to_redirect_stub(self):

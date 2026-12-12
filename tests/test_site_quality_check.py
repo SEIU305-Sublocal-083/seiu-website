@@ -1,7 +1,9 @@
+import json
 import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -24,6 +26,35 @@ class PathExistsTests(unittest.TestCase):
             (base / "about.html").write_text("<html></html>", encoding="utf-8")
 
             self.assertTrue(sq.path_exists(base / "about"))
+
+
+class DraftTests(unittest.TestCase):
+    def test_deployment_excludes_working_material(self):
+        self.assertFalse((ROOT / ".nojekyll").exists())
+        config = (ROOT / "_config.yml").read_text(encoding="utf-8")
+        exclusions = config.split("exclude:\n", 1)[1].splitlines()
+        for path in ("test-pages", "test-pages.html", "welcome", "templates", "marketing",
+                     "review-images", "slides/membership-meeting-template", "data/leadership-email-drafts.json"):
+            self.assertIn(f"  - {path}", exclusions)
+
+    def test_existing_draft_is_not_a_valid_public_link(self):
+        with TemporaryDirectory() as tmp, patch.object(sq, "ROOT", Path(tmp)):
+            draft = sq.ROOT / "test-pages" / "story.html"
+            draft.parent.mkdir()
+            draft.write_text("<title>Story (Draft)</title>", encoding="utf-8")
+            page = sq.ROOT / "index.html"
+            page.write_text('<a href="/test-pages/story">Story</a>', encoding="utf-8")
+            self.assertEqual(len(sq.check_html_links([page])), 1)
+            self.assertEqual(sq.find_placeholder_issues([draft], strict=True)[0].level, "ERROR")
+
+    def test_review_records_do_not_belong_in_public_json(self):
+        with TemporaryDirectory() as tmp, patch.object(sq, "ROOT", Path(tmp)):
+            news = sq.ROOT / "news" / "news.json"
+            news.parent.mkdir()
+            story = dict.fromkeys(sq.REQUIRED_NEWS_FIELDS, "Example")
+            story["publishedAt"] = "2025-05-01"
+            news.write_text(json.dumps([dict(story, status=s) for s in ("published", "review", "draft")]))
+            self.assertEqual([issue.source for issue in sq.check_news_json()], ["news/news.json[1]", "news/news.json[2]"])
 
 
 class HtmlLinkTests(unittest.TestCase):

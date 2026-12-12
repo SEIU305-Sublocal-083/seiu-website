@@ -173,7 +173,9 @@ The check rebuilds the site and fails when rebuilding would change a generated f
 
 ## Drafting and Publishing Workflow
 
-Use the draft-first workflow documented in `/DRAFTING_WORKFLOW.md`.
+Use the draft-first workflow documented in `/DRAFTING_WORKFLOW.md`. Keep working pages and review-only news records under `test-pages/`. The root GitHub Pages build uses `_config.yml` to omit these files, previews, templates and marketing materials from the website. This repository is public, so anyone can still read committed files on GitHub.
+
+The News and Events pages include browsable year and month archives generated from their JSON files. Only published stories appear in the news archive. Each calendar date keeps its own link, even when several dates share an event page.
 
 Templates now live in `/templates/` (subfolders for events, news, minutes, marketing, misc). Copy from there into `test-pages/` to start drafts.
 

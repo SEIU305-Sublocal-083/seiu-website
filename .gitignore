@@ -6,3 +6,5 @@ node_modules/
 site-quality-report.md
 test-pages/workday-transition/training-feedback-and-reporting.html
 __pycache__/
+_site/
+.jekyll-cache/

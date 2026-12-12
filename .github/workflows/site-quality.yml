@@ -3,6 +3,8 @@ name: Site Quality Checks
 on:
   pull_request:
     paths:
+      - "_config.yml"
+      - "robots.txt"
       - "**/*.html"
       - "**/*.json"
       - "**/*.xml"
@@ -16,6 +18,8 @@ on:
       - ".github/workflows/**"
   push:
     paths:
+      - "_config.yml"
+      - "robots.txt"
       - "**/*.html"
       - "**/*.json"
       - "**/*.xml"

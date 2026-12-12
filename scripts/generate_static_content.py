@@ -125,6 +125,38 @@ def past_events(items: list[dict], as_of: datetime, limit: int = 3) -> list[dict
     return result[:limit]
 
 
+def render_date_archive(items: list[dict], date_key: str) -> str:
+    """Link every listed date, including sessions that share a detail page."""
+    singular, plural = ("story", "stories") if date_key == "publishedAt" else ("event", "events")
+    years: dict[int, dict[int, list[str]]] = {}
+    for item in sorted(items, key=lambda record: record[date_key], reverse=True):
+        date = date_value(item[date_key])
+        url = item["url"]
+        if not re.fullmatch(r"/(?!/)[A-Za-z0-9._~!$&'()*+,;=:@%/?#-]+", url):
+            raise ValueError(f"Expected a site-relative archive URL: {url!r}")
+        lang = ' lang="es"' if item.get("language") == "es" else ""
+        rows = years.setdefault(date.year, {}).setdefault(date.month, [])
+        rows.append(
+            f'                            <li><a href="{esc(url)}">'
+            f'<time datetime="{date:%Y-%m-%d}">{date:%b} {date.day}, {date.year}</time> '
+            f'<span{lang}>{esc(item["title"])}</span></a></li>'
+        )
+
+    lines = []
+    for year, months in years.items():
+        count = sum(len(rows) for rows in months.values())
+        noun = singular if count == 1 else plural
+        lines.append(f'                <details><summary>{year} <span>{count} {noun}</span></summary>')
+        for month, rows in months.items():
+            lines.append(f'                    <details><summary>{calendar.month_name[month]} {year}</summary>')
+            lines.append('                        <ul>')
+            lines.extend(rows)
+            lines.append('                        </ul>')
+            lines.append('                    </details>')
+        lines.append('                </details>')
+    return "\n".join(lines)
+
+
 def render_past_events(items: list[dict], as_of: datetime) -> str:
     cards = []
     for event in past_events(items, as_of):
@@ -488,6 +520,7 @@ def build(root: Path = ROOT) -> list[Path]:
     source = replace_element_inner(source, "stories-grid", "\n".join(render_story_card(item, wide=index == 0) for index, item in enumerate(archive)))
     source = replace_element_inner(source, "latest-count", f"{min(8, len(news))} recent {'story' if len(news) == 1 else 'stories'}")
     source = replace_element_inner(source, "results-status", f"Showing {len(archive)} of {max(0, len(news) - 1)} stories")
+    source = replace_element_inner(source, "news-by-date", render_date_archive(news, "publishedAt"))
     source = replace_js_array(source, "fallbackNews", news)
     source = update_json_ld(source, lambda graph: update_news_graph(graph, news))
     news_path.write_text(source, encoding="utf-8")
@@ -496,6 +529,7 @@ def build(root: Path = ROOT) -> list[Path]:
     source = events_path.read_text(encoding="utf-8")
     source = replace_element_inner(source, "agenda-list", render_agenda(events))
     source = replace_element_inner(source, "past-events-list", render_past_events(events_all, as_of))
+    source = replace_element_inner(source, "events-by-date", render_date_archive(renderable_events(events_all), "date"))
     source = replace_element_inner(source, "intro-count-number", str(len(events)))
     source = replace_element_inner(source, "intro-count-label", f"{'event' if len(events) == 1 else 'events'} announced<br>in {calendar.month_name[month]}")
     source = replace_element_inner(source, "intro-date-list", render_glance(events, month))

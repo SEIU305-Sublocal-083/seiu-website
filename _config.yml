@@ -1,0 +1,31 @@
+# GitHub Pages builds from the repository root. Keep working files out of the
+# deployed site even when someone follows a direct link to a draft.
+include:
+  - .well-known
+exclude:
+  - test-pages
+  - test-pages.html
+  - welcome
+  - templates
+  - marketing
+  - review-images
+  - slides/membership-meeting-template
+  - data/leadership-email-drafts.json
+  - js/leadership-email.js
+  - events/ical/template.ics
+  - output
+  - tmp
+  - jules-scratch
+  - scripts
+  - tests
+  - node_modules
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - tailwind.config.cjs
+  - generate_sitemap.sh
+  - update-componets.sh
+  - SEIU
+  - "*.md"

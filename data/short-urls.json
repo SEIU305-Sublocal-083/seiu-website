@@ -2,8 +2,8 @@
   {
     "slug": "actions",
     "target": "/action/",
-    "title": "Take Action with Local 083",
-    "description": "Continue to Local 083's current bargaining action for Oregon State University classified workers."
+    "title": "Get involved with Local 083",
+    "description": "Find an OSU union meeting, sign up for email updates or connect with a Local 083 steward."
   },
   {
     "slug": "signup",
@@ -14,14 +14,14 @@
   {
     "slug": "pledge",
     "target": "/strike/",
-    "title": "Strike called off — bargaining and ratification",
-    "description": "The September 28 strike was called off. Find current bargaining information, ratification meetings and voting help."
+    "title": "2026 strike campaign archive",
+    "description": "The September 28 strike was called off. No shifts or pledges are needed. Read the timeline and the October ratification result."
   },
   {
     "slug": "presentation",
     "target": "/2026-bargaining/#ratification-meetings",
-    "title": "Strike called off — bargaining and ratification",
-    "description": "The September 28 strike was called off. Find current bargaining information, ratification meetings and voting help."
+    "title": "Past ratification meetings",
+    "description": "Voting has concluded. Review the October 2026 meeting dates and the contract that higher education members ratified."
   },
   {
     "slug": "COC",
@@ -62,14 +62,14 @@
   {
     "slug": "strikeprep",
     "target": "/resources/strike-readiness.html",
-    "title": "Strike Readiness Resources",
-    "description": "Continue to Local 083's practical strike-readiness guides for OSU classified staff."
+    "title": "Strike preparation archive",
+    "description": "Read Local 083’s September 2026 preparation checklist. The planned strike was called off and members ratified the contract."
   },
   {
     "slug": "strikepay",
     "target": "/resources/strike-pay-benefits.html",
-    "title": "Strike Pay and Benefits",
-    "description": "Continue to Local 083's guide to Oregon unemployment, SNAP and benefit planning during a lawful strike."
+    "title": "Strike pay and benefits archive",
+    "description": "Review Local 083’s September 2026 strike pay and benefits guide. The planned strike was called off."
   },
   {
     "slug": "strikehelp",
@@ -80,14 +80,14 @@
   {
     "slug": "strike-manual",
     "target": "/strike/",
-    "title": "Strike called off — bargaining and ratification",
-    "description": "The September 28 strike was called off. Find current bargaining information, ratification meetings and voting help."
+    "title": "2026 strike campaign archive",
+    "description": "The September 28 strike was called off. No shifts or pledges are needed. Read the timeline and the October ratification result."
   },
   {
     "slug": "strike-shifts",
     "target": "/strike/",
-    "title": "Strike called off — bargaining and ratification",
-    "description": "The September 28 strike was called off. Find current bargaining information, ratification meetings and voting help."
+    "title": "2026 strike campaign archive",
+    "description": "The September 28 strike was called off. No shifts or pledges are needed. Read the timeline and the October ratification result."
   },
   {
     "slug": "email-signup",
@@ -97,8 +97,8 @@
   },
   {
     "slug": "hecc-survey",
-    "target": "https://survey.eu.qualtrics.com/jfe/form/SV_eFMEp4J46tQmVue",
+    "target": "/news/2026-11-24-oregon-hb-4124-survey.html",
     "title": "Oregon HB 4124 public survey",
-    "description": "Go directly to the public survey about Oregon’s colleges and universities."
+    "description": "The December 4, 2026 survey deadline has passed. Read about the study and find HECC’s project page."
   }
 ]

@@ -106,7 +106,7 @@
           "@type": "ListItem",
           "position": 6,
           "url": "https://www.local083.org/news/2026-10-14-membership-coordinator-nominations.html",
-          "name": "Nominations open for Membership Coordinator"
+          "name": "2026 Membership Coordinator nominations have closed"
         },
         {
           "@type": "ListItem",
@@ -128,6 +128,8 @@
 
         <link rel="stylesheet" href="/styles/tailwind.css">
     <link rel="stylesheet" href="/styles/site-shell.css?v=20261006-ratification">
+    <link rel="stylesheet" href="/styles/archive.css">
+    <noscript><style>.news-controls, .load-more-wrap, .results-status, .search-hint { display: none !important; }</style></noscript>
 <style>
         :root {
             --brand-purple-dark: #4c1d95;
@@ -344,6 +346,7 @@
 
         .load-more-wrap { display: flex; justify-content: center; padding-top: 1.8rem; }
         .load-more { background: #fff; border: 2px solid var(--brand-purple); border-radius: 0.75rem; color: var(--brand-purple); display: inline-flex; font-size: 0.84rem; font-weight: 800; padding: 0.7rem 1.1rem; }
+        .load-more[hidden] { display: none; }
         .load-more:hover { background: var(--brand-purple); color: #fff; }
         .empty-state { background: #fff; border: 1px dashed #c4b5fd; border-radius: 1rem; color: var(--text-secondary); grid-column: 1 / -1; padding: 3rem 1.5rem; text-align: center; }
         .empty-state h3 { font-size: 1.5rem; margin: 0 0 0.6rem; }
@@ -431,13 +434,12 @@
     <meta property="og:image:type" content="image/webp">
 </head>
 <body>
-    <noscript><nav aria-label="Primary navigation without JavaScript" class="border-b border-border-color bg-white px-4 py-3 text-center text-sm font-semibold"><a class="mx-2 underline" href="/">Home</a><a class="mx-2 underline" href="/about.html">About</a><a class="mx-2 underline" href="/events.html">Events</a><a class="mx-2 underline" href="/news.html">News</a><a class="mx-2 underline" href="/resources.html">Resources &amp; Rights</a><a class="mx-2 underline" href="/leadership.html">Leadership</a><a class="mx-2 underline" href="/contact.html">Contact</a></nav></noscript>
     <a href="#main-content" class="skip-link sr-only">Skip to content</a>
 
     <!-- SITE SHELL: HEADER START -->
     <header class="bg-white/80 backdrop-blur-lg border-b border-border-color sticky top-0 z-50" data-site-shell-header>
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center" aria-label="Primary navigation">
-            <a href="/index.html" class="flex items-center space-x-2">
+            <a href="/" class="flex items-center space-x-2" aria-label="SEIU 503 at Oregon State University home">
                 <span class="site-wordmark text-2xl font-bold text-brand-purple-dark">SEIU 503</span>
                 <span class="text-lg text-text-secondary hidden xl:block">| Oregon State University</span>
             </a>
@@ -515,7 +517,7 @@
             </div>
             <div class="desk-meta">
                 <strong>Worker-led reporting</strong>
-                <span>Updated as stories are published</span>
+                <a href="#news-archive">Browse stories by month ↓</a>
                 <a href="/news/rss.xml">Follow the RSS feed →</a>
             </div>
         </div>
@@ -569,7 +571,7 @@
                         </a>
                         <a class="latest-item" href="/news/2026-10-14-membership-coordinator-nominations.html">
                             <span class="latest-thumb"><img src="/images/logo.png" alt="" width="96" height="96" loading="lazy"><span class="latest-icon latest-icon-leadership" aria-hidden="true">★</span></span>
-                            <span class="latest-copy"><time class="latest-date" datetime="2026-10-13">Oct 13, 2026</time><span class="latest-title">Nominations open for Membership Coordinator</span></span>
+                            <span class="latest-copy"><time class="latest-date" datetime="2026-10-13">Oct 13, 2026</time><span class="latest-title">2026 Membership Coordinator nominations have closed</span></span>
                             <span class="latest-arrow" aria-hidden="true">→</span>
                         </a>
                         <a class="latest-item" href="/news/2026-09-28-we-won.html">
@@ -593,7 +595,7 @@
                 <div>
                     <span class="eyebrow">Explore the archive</span>
                     <h2 id="all-stories-heading">All stories</h2>
-                    <p>Search the archive or narrow it by topic. The newest verified updates appear first.</p>
+                    <p><span class="search-hint">Search by keyword or choose a topic. </span><a class="archive-link" href="#news-archive">Browse all stories by month</a>.</p>
                 </div>
                 <p class="results-status" id="results-status" aria-live="polite">
 Showing 7 of 65 stories
@@ -633,7 +635,7 @@ Showing 7 of 65 stories
                     <div class="story-body">
                         <div class="story-meta"><span class="story-topic">Higher Education</span><time datetime="2026-11-24">November 24, 2026</time></div>
                         <h3><a href="/news/2026-11-24-oregon-hb-4124-survey.html">Oregon’s HB 4124 public higher education survey</a></h3>
-                        <p class="story-description">Oregon’s HB 4124 study seeks input from classified staff, friends and family about public colleges and universities. Survey deadline: Dec. 4, 2026.</p>
+                        <p class="story-description">The Dec. 4, 2026 deadline for the HB 4124 survey has passed. Learn about Oregon’s study of public colleges and universities and follow HECC’s work.</p>
                         <div class="story-footer"><span class="story-author">SEIU Local 503, Local 083</span><a class="story-read" href="/news/2026-11-24-oregon-hb-4124-survey.html" aria-label="Read Oregon’s HB 4124 public higher education survey">Read the story →</a></div>
                     </div>
                 </article>
@@ -668,9 +670,9 @@ Showing 7 of 65 stories
                     <a class="story-image-link" href="/news/2026-10-14-membership-coordinator-nominations.html"><img class="story-image" src="/images/logo.png" alt="SEIU Local 503 logo" width="1200" height="675" loading="lazy"></a>
                     <div class="story-body">
                         <div class="story-meta"><span class="story-topic">Membership</span><time datetime="2026-10-13">October 13, 2026</time></div>
-                        <h3><a href="/news/2026-10-14-membership-coordinator-nominations.html">Nominations open for Membership Coordinator</a></h3>
-                        <p class="story-description">Nominate yourself or a fellow member October 14–November 13 to help welcome coworkers and strengthen our union.</p>
-                        <div class="story-footer"><span class="story-author">Local 083 Executive Team</span><a class="story-read" href="/news/2026-10-14-membership-coordinator-nominations.html" aria-label="Read Nominations open for Membership Coordinator">Read the story →</a></div>
+                        <h3><a href="/news/2026-10-14-membership-coordinator-nominations.html">2026 Membership Coordinator nominations have closed</a></h3>
+                        <p class="story-description">The November 13, 2026 nomination deadline has passed. Learn how the Local 083 Membership Coordinator welcomes coworkers and helps members get involved.</p>
+                        <div class="story-footer"><span class="story-author">Local 083 Executive Team</span><a class="story-read" href="/news/2026-10-14-membership-coordinator-nominations.html" aria-label="Read 2026 Membership Coordinator nominations have closed">Read the story →</a></div>
                     </div>
                 </article>
                 <article class="story-card theme-update">
@@ -678,7 +680,7 @@ Showing 7 of 65 stories
                     <div class="story-body">
                         <div class="story-meta"><span class="story-topic">Bargaining</span><time datetime="2026-09-28">September 28, 2026</time></div>
                         <h3><a href="/news/2026-09-28-we-won.html">Tentative agreement: the strike has been called off</a></h3>
-                        <p class="story-description">Our Higher Ed Bargaining team announces a tentative agreement. The strike has been called off. Workers should report to work at their usual start times Monday morning.</p>
+                        <p class="story-description">On September 28, 2026, our bargaining team announced a tentative agreement and called off the strike. Higher education members ratified the contract in October.</p>
                         <div class="story-footer"><span class="story-author">Your Higher Ed Bargaining team</span><a class="story-read" href="/news/2026-09-28-we-won.html" aria-label="Read Tentative agreement: the strike has been called off">Read the story →</a></div>
                     </div>
                 </article>
@@ -694,9 +696,149 @@ Showing 7 of 65 stories
 </div>
             <div class="load-more-wrap"><button class="load-more" id="load-more" type="button">Show more stories</button></div>
 
+            <section class="date-archive" id="news-archive" aria-labelledby="news-archive-heading">
+                <h2 id="news-archive-heading">All stories by month</h2>
+                <div id="news-by-date">
+                <details><summary>2026 <span>54 stories</span></summary>
+                    <details><summary>November 2026</summary>
+                        <ul>
+                            <li><a href="/news/2026-11-24-oregon-hb-4124-survey.html"><time datetime="2026-11-24">Nov 24, 2026</time> <span>Oregon’s HB 4124 public higher education survey</span></a></li>
+                            <li><a href="/news/2026-11-02-we-won-three-percent.html"><time datetime="2026-11-02">Nov 2, 2026</time> <span>We won a 3% raise. Here’s when you’ll see it.</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>October 2026</summary>
+                        <ul>
+                            <li><a href="/news/2026-10-16-higher-ed-contract-summary.html"><time datetime="2026-10-16">Oct 16, 2026</time> <span>2026 Higher Ed contract summary for OSU classified staff</span></a></li>
+                            <li><a href="/news/2026-10-16-what-our-new-contract-means.html"><time datetime="2026-10-16">Oct 16, 2026</time> <span>What our new contract means: key dates and next steps</span></a></li>
+                            <li><a href="/news/2026-10-15-we-have-a-new-contract.html"><time datetime="2026-10-15">Oct 15, 2026</time> <span>We Did It – We Have a New Contract!</span></a></li>
+                            <li><a href="/news/2026-10-14-membership-coordinator-nominations.html"><time datetime="2026-10-13">Oct 13, 2026</time> <span>2026 Membership Coordinator nominations have closed</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>September 2026</summary>
+                        <ul>
+                            <li><a href="/news/2026-09-28-we-won.html"><time datetime="2026-09-28">Sep 28, 2026</time> <span>Tentative agreement: the strike has been called off</span></a></li>
+                            <li><a href="/news/2026-09-27-bargaining-stakes.html"><time datetime="2026-09-27">Sep 27, 2026</time> <span>Historical: Wages remain unresolved as Oregon university workers prepare to strike</span></a></li>
+                            <li><a href="/news/2026-09-18-osu-strike-notice-delivered.html"><time datetime="2026-09-18">Sep 18, 2026</time> <span>Historical: Our union delivers strike notice to OSU leadership</span></a></li>
+                            <li><a href="/news/2026-09-16-uw-workers-solidarity.html"><time datetime="2026-09-16">Sep 16, 2026</time> <span>UW workers’ fight is our fight, too</span></a></li>
+                            <li><a href="/news/2026-09-15-strike-benefits-update.html"><time datetime="2026-09-15">Sep 15, 2026</time> <span>Strike benefits update</span></a></li>
+                            <li><a href="/news/es/2026-09-15-actualizacion-apoyo-huelga.html"><time datetime="2026-09-15">Sep 15, 2026</time> <span lang="es">Actualización sobre el apoyo económico durante una huelga</span></a></li>
+                            <li><a href="/news/2026-09-01-how-to-register-for-osu-strike-school.html"><time datetime="2026-09-01">Sep 1, 2026</time> <span>How to register for OSU Strike School</span></a></li>
+                            <li><a href="/news/es/2026-09-01-como-registrarse-escuela-huelga-osu.html"><time datetime="2026-09-01">Sep 1, 2026</time> <span lang="es">Cómo registrarse para la Escuela de Huelga de OSU</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>August 2026</summary>
+                        <ul>
+                            <li><a href="/news/2026-08-07-higher-ed-bargaining-team-declares-impasse.html"><time datetime="2026-08-07">Aug 7, 2026</time> <span>Higher Ed bargaining team declares impasse</span></a></li>
+                            <li><a href="/news/es/2026-08-07-equipo-negociador-declara-punto-muerto.html"><time datetime="2026-08-07">Aug 7, 2026</time> <span lang="es">El equipo de negociación de educación superior declara un punto muerto</span></a></li>
+                            <li><a href="/news/2026-07-31-higher-ed-mediation-issues-remain-unresolved.html"><time datetime="2026-08-04">Aug 4, 2026</time> <span>Higher Ed mediation continues with major issues unresolved</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>July 2026</summary>
+                        <ul>
+                            <li><a href="/news/2026-07-23-worker-pressure-moved-management-on-steps.html"><time datetime="2026-07-23">Jul 23, 2026</time> <span>We made noise. Management moved on steps.</span></a></li>
+                            <li><a href="/news/2026-07-22-workers-turn-up-pressure.html"><time datetime="2026-07-22">Jul 22, 2026</time> <span>Workers turn up the pressure after another disappointing session</span></a></li>
+                            <li><a href="/news/es/2026-07-22-trabajadores-aumentan-la-presion.html"><time datetime="2026-07-22">Jul 22, 2026</time> <span lang="es">Los trabajadores aumentan la presión tras otra sesión decepcionante</span></a></li>
+                            <li><a href="/news/2026-07-01-mcnary-field-rally-recap.html"><time datetime="2026-07-13">Jul 13, 2026</time> <span>More than 140 rally at Oregon State for fair classified staff contract</span></a></li>
+                            <li><a href="/news/2026-07-10-zero-colas-and-19-year-step-path.html"><time datetime="2026-07-10">Jul 10, 2026</time> <span>Management still offers 0% COLAs and a 19-year step path</span></a></li>
+                            <li><a href="/news/es/2026-07-10-cola-cero-y-escala-de-19-anos.html"><time datetime="2026-07-10">Jul 10, 2026</time> <span lang="es">La gerencia mantiene COLA de 0% y una escala salarial de 19 años</span></a></li>
+                            <li><a href="/news/2026-07-10-membership-meeting-room-change.html"><time datetime="2026-07-10">Jul 10, 2026</time> <span>July 16 membership meeting moved to MU 215</span></a></li>
+                            <li><a href="/news/2026-07-09-latest-bargaining-update.html"><time datetime="2026-07-09">Jul 9, 2026</time> <span>Our union bargaining update: 0% COLAs and a 19-year step path</span></a></li>
+                            <li><a href="/news/2026-07-09-tell-universities-hell-no.html"><time datetime="2026-07-09">Jul 9, 2026</time> <span>3 actions Local 083 members can take to win a fair contract</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>June 2026</summary>
+                        <ul>
+                            <li><a href="/news/2026-06-30-management-without-economic-proposal.html"><time datetime="2026-06-30">Jun 30, 2026</time> <span>Management arrives without an economic proposal as workers rally</span></a></li>
+                            <li><a href="/news/es/2026-06-30-gerencia-sin-propuesta-economica.html"><time datetime="2026-06-30">Jun 30, 2026</time> <span lang="es">La gerencia llega sin propuesta económica mientras los trabajadores se manifiestan</span></a></li>
+                            <li><a href="/news/2026-06-18-get-off-the-sidelines.html"><time datetime="2026-06-18">Jun 18, 2026</time> <span>It is time to get off the sidelines for a fair contract</span></a></li>
+                            <li><a href="/news/es/2026-06-18-es-momento-de-entrar-en-accion.html"><time datetime="2026-06-18">Jun 18, 2026</time> <span lang="es">Es momento de entrar en acción por un contrato justo</span></a></li>
+                            <li><a href="/news/2026-06-02-management-attacks-worker-rights.html"><time datetime="2026-06-02">Jun 2, 2026</time> <span>Management escalates attacks on worker rights</span></a></li>
+                            <li><a href="/news/es/2026-06-02-gerencia-ataca-derechos-laborales.html"><time datetime="2026-06-02">Jun 2, 2026</time> <span lang="es">La gerencia intensifica los ataques contra los derechos laborales</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>May 2026</summary>
+                        <ul>
+                            <li><a href="/news/2026-05-15-eugene-rally-zero-wage-growth.html"><time datetime="2026-05-15">May 15, 2026</time> <span>Hundreds rally in Eugene as management offers 0% wage growth</span></a></li>
+                            <li><a href="/news/es/2026-05-15-manifestacion-eugene-salarios-cero.html"><time datetime="2026-05-15">May 15, 2026</time> <span lang="es">Cientos se manifiestan en Eugene ante la oferta salarial de 0%</span></a></li>
+                            <li><a href="/news/2026-05-07-economics-they-say-we-say.html"><time datetime="2026-05-07">May 7, 2026</time> <span>Economics They Say / We Say</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>April 2026</summary>
+                        <ul>
+                            <li><a href="/news/2026-04-24-union-economic-proposals.html"><time datetime="2026-04-24">Apr 24, 2026</time> <span>Our union presents economic proposals for university workers</span></a></li>
+                            <li><a href="/news/es/2026-04-24-propuestas-economicas-del-sindicato.html"><time datetime="2026-04-24">Apr 24, 2026</time> <span lang="es">Nuestro sindicato presenta propuestas económicas para trabajadores universitarios</span></a></li>
+                            <li><a href="/news/2026-04-21-new-sublocal-083-leadership-team.html"><time datetime="2026-04-21">Apr 21, 2026</time> <span>Introducing our new Local 083 leadership team</span></a></li>
+                            <li><a href="/news/2026-04-16-membership-meeting-update.html"><time datetime="2026-04-16">Apr 16, 2026</time> <span>April 16 Bargaining Update</span></a></li>
+                            <li><a href="/news/2026-04-01-osu-workers-rally.html"><time datetime="2026-04-01">Apr 1, 2026</time> <span>OSU workers rally as bargaining continues</span></a></li>
+                            <li><a href="/news/es/2026-04-01-trabajadores-osu-se-manifiestan.html"><time datetime="2026-04-01">Apr 1, 2026</time> <span lang="es">Trabajadores de OSU se manifiestan mientras continúa la negociación</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>March 2026</summary>
+                        <ul>
+                            <li><a href="/news/2026-03-23-psu-worker-rights-and-protections.html"><time datetime="2026-03-23">Mar 23, 2026</time> <span>Bargaining at PSU centers worker rights and protections</span></a></li>
+                            <li><a href="/news/es/2026-03-23-psu-derechos-y-protecciones.html"><time datetime="2026-03-23">Mar 23, 2026</time> <span lang="es">La negociación en PSU se centra en derechos y protecciones laborales</span></a></li>
+                            <li><a href="/news/2026-03-09-wou-rally-bargaining-update.html"><time datetime="2026-03-09">Mar 9, 2026</time> <span>Workers rally at WOU as bargaining moves toward OSU</span></a></li>
+                            <li><a href="/news/es/2026-03-09-manifestacion-wou-actualizacion.html"><time datetime="2026-03-09">Mar 9, 2026</time> <span lang="es">Trabajadores se manifiestan en WOU mientras la negociación avanza hacia OSU</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>February 2026</summary>
+                        <ul>
+                            <li><a href="/news/2026-02-17-bargaining-opens-with-member-power.html"><time datetime="2026-02-17">Feb 17, 2026</time> <span>Bargaining opens with nearly 150 member observers</span></a></li>
+                            <li><a href="/news/es/2026-02-17-negociacion-comienza-con-poder-sindical.html"><time datetime="2026-02-17">Feb 17, 2026</time> <span lang="es">La negociación comienza con casi 150 miembros observando</span></a></li>
+                            <li><a href="/news/2026-02-12-bargaining-observation-time-change.html"><time datetime="2026-02-12">Feb 12, 2026</time> <span>Bargaining Observation Time Update: 10:00 AM Moved to 1:15 PM</span></a></li>
+                            <li><a href="/news/2026-02-10-bargaining-begins-member-priorities.html"><time datetime="2026-02-10">Feb 10, 2026</time> <span>Bargaining begins with clear member priorities</span></a></li>
+                            <li><a href="/news/es/2026-02-10-negociacion-comienza-prioridades.html"><time datetime="2026-02-10">Feb 10, 2026</time> <span lang="es">La negociación comienza con prioridades claras de los miembros</span></a></li>
+                            <li><a href="/news/2026-02-04-zoom-backgrounds.html"><time datetime="2026-02-04">Feb 4, 2026</time> <span>Show Up on Zoom: Use a 2026 Bargaining Background</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>January 2026</summary>
+                        <ul>
+                            <li><a href="/news/2026-01-21-team-prepares-strong-contract.html"><time datetime="2026-01-21">Jan 21, 2026</time> <span>Our bargaining team prepares to fight for a strong contract</span></a></li>
+                            <li><a href="/news/es/2026-01-21-equipo-prepara-contrato-solido.html"><time datetime="2026-01-21">Jan 21, 2026</time> <span lang="es">Nuestro equipo se prepara para luchar por un contrato sólido</span></a></li>
+                            <li><a href="/news/2026-01-09-kickoff.html"><time datetime="2026-01-09">Jan 9, 2026</time> <span>2026 Kickoff: Why This Year Matters</span></a></li>
+                        </ul>
+                    </details>
+                </details>
+                <details><summary>2025 <span>12 stories</span></summary>
+                    <details><summary>December 2025</summary>
+                        <ul>
+                            <li><a href="/news/2025-12-15-fighting-for-higher-education.html"><time datetime="2025-12-15">Dec 15, 2025</time> <span>Fighting for Higher Education</span></a></li>
+                            <li><a href="/news/2025-12-05-survey-closes-petition-launches.html"><time datetime="2025-12-05">Dec 5, 2025</time> <span>Bargaining survey closes and the contract petition launches</span></a></li>
+                            <li><a href="/news/es/2025-12-05-cierra-encuesta-comienza-peticion.html"><time datetime="2025-12-05">Dec 5, 2025</time> <span lang="es">Cierra la encuesta y comienza la petición por el contrato</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>November 2025</summary>
+                        <ul>
+                            <li><a href="/news/2025-11-03-bargaining-survey-update.html"><time datetime="2025-11-03">Nov 3, 2025</time> <span>Your Voice, Our Contract: Bargaining Survey Reminder</span></a></li>
+                            <li><a href="/news/2025-11-01-COLA.html"><time datetime="2025-11-01">Nov 1, 2025</time> <span>Union Power Delivers</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>October 2025</summary>
+                        <ul>
+                            <li><a href="/news/2025-10-27-bowling-striking-success.html"><time datetime="2025-10-27">Oct 27, 2025</time> <span>Bowling Night Was a Striking Success!</span></a></li>
+                            <li><a href="/news/2025-10-01-bargaining-survey-live.html"><time datetime="2025-10-01">Oct 1, 2025</time> <span>Make Your Voice Heard! The 2026 Bargaining Survey is Here!</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>September 2025</summary>
+                        <ul>
+                            <li><a href="/news/2025-09-23-higher-ed-bargaining-survey-opens.html"><time datetime="2025-09-23">Sep 23, 2025</time> <span>Higher Ed bargaining survey opens</span></a></li>
+                            <li><a href="/news/es/2025-09-23-abre-encuesta-de-negociacion.html"><time datetime="2025-09-23">Sep 23, 2025</time> <span lang="es">Abre la encuesta de negociación de educación superior</span></a></li>
+                            <li><a href="/news/2025-09-18-higher-ed-bargaining-conference.html"><time datetime="2025-09-18">Sep 18, 2025</time> <span>Member leaders prepare for the 2026 Higher Ed contract fight</span></a></li>
+                            <li><a href="/news/es/2025-09-18-conferencia-de-negociacion.html"><time datetime="2025-09-18">Sep 18, 2025</time> <span lang="es">Líderes se preparan para la lucha por el contrato de 2026</span></a></li>
+                        </ul>
+                    </details>
+                    <details><summary>August 2025</summary>
+                        <ul>
+                            <li><a href="/news/2025-08-22-Icecream.html"><time datetime="2025-08-22">Aug 22, 2025</time> <span>Ice Cream Social Was a Sweet Success!</span></a></li>
+                        </ul>
+                    </details>
+                </details>
+</div>
+            </section>
+
             <section class="news-paths" aria-labelledby="news-paths-heading">
                 <div class="path-intro"><span class="eyebrow">Keep exploring</span><h2 id="news-paths-heading">Start with what you need today.</h2><p>News connects to the tools, dates and background workers use most.</p></div>
-                <a class="path-card" href="/2026-bargaining/index.html"><strong>Bargaining hub</strong><span>Current status →</span></a>
+                <a class="path-card" href="/2026-bargaining/"><strong>Bargaining hub</strong><span>Current status →</span></a>
                 <a class="path-card" href="/events.html"><strong>Event calendar</strong><span>Upcoming dates →</span></a>
                 <a class="path-card" href="/resources.html"><strong>Rights &amp; resources</strong><span>Worker guides →</span></a>
             </section>
@@ -721,13 +863,15 @@ Showing 7 of 65 stories
                         <li><a href="/events.html" class="text-text-secondary hover:text-brand-purple transition-colors">Events</a></li>
                         <li><a href="/news.html" class="text-text-secondary hover:text-brand-purple transition-colors">News</a></li>
                         <li><a href="/leadership.html" class="text-text-secondary hover:text-brand-purple transition-colors">Leadership</a></li>
+                        <li><a href="/action/" class="text-text-secondary hover:text-brand-purple transition-colors">Get involved</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="text-lg font-semibold mb-4 tracking-wider uppercase"><a href="/resources.html" class="hover:text-brand-purple transition-colors">Resources</a></h4>
                     <ul class="space-y-3">
                         <li><a href="/resources.html" class="text-text-secondary hover:text-brand-purple transition-colors">Resources &amp; Rights</a></li>
-                        <li><a href="/resources/seiu_cba_2022-2026.pdf" class="text-text-secondary hover:text-brand-purple transition-colors">2022–2026 contract (PDF)</a></li>
+                        <li><a href="/2026-bargaining/#documents" class="text-text-secondary hover:text-brand-purple transition-colors">Contract and pay dates</a></li>
+                        <li><a href="/resources/seiu_cba_2022-2026.pdf" class="text-text-secondary hover:text-brand-purple transition-colors">Previous contract, 2022–2026 (PDF)</a></li>
                         <li><a href="/resources/stewards.html" class="text-text-secondary hover:text-brand-purple transition-colors">Find a Steward</a></li>
                         <li><a href="/resources/weingarten-rights.html" class="text-text-secondary hover:text-brand-purple transition-colors">Weingarten Rights</a></li>
                     </ul>
@@ -756,7 +900,7 @@ Showing 7 of 65 stories
           {
             "status": "published",
             "title": "Oregon’s HB 4124 public higher education survey",
-            "description": "Oregon’s HB 4124 study seeks input from classified staff, friends and family about public colleges and universities. Survey deadline: Dec. 4, 2026.",
+            "description": "The Dec. 4, 2026 deadline for the HB 4124 survey has passed. Learn about Oregon’s study of public colleges and universities and follow HECC’s work.",
             "url": "/news/2026-11-24-oregon-hb-4124-survey.html",
             "image": "/images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union.webp",
             "alt": "The front entrance of Oregon State University’s Memorial Union.",
@@ -770,7 +914,7 @@ Showing 7 of 65 stories
             },
             "publishedAt": "2026-11-24",
             "createdAt": "2026-11-24",
-            "updatedAt": "2026-11-24",
+            "updatedAt": "2026-12-12",
             "featured": false,
             "language": "en"
           },
@@ -864,8 +1008,8 @@ Showing 7 of 65 stories
           },
           {
             "status": "published",
-            "title": "Nominations open for Membership Coordinator",
-            "description": "Nominate yourself or a fellow member October 14–November 13 to help welcome coworkers and strengthen our union.",
+            "title": "2026 Membership Coordinator nominations have closed",
+            "description": "The November 13, 2026 nomination deadline has passed. Learn how the Local 083 Membership Coordinator welcomes coworkers and helps members get involved.",
             "url": "/news/2026-10-14-membership-coordinator-nominations.html",
             "image": "/images/logo.png",
             "alt": "SEIU Local 503 logo",
@@ -879,14 +1023,14 @@ Showing 7 of 65 stories
             },
             "publishedAt": "2026-10-13",
             "createdAt": "2026-10-13",
-            "updatedAt": "2026-10-13",
+            "updatedAt": "2026-12-12",
             "featured": true,
             "language": "en"
           },
           {
             "status": "published",
             "title": "Tentative agreement: the strike has been called off",
-            "description": "Our Higher Ed Bargaining team announces a tentative agreement. The strike has been called off. Workers should report to work at their usual start times Monday morning.",
+            "description": "On September 28, 2026, our bargaining team announced a tentative agreement and called off the strike. Higher education members ratified the contract in October.",
             "url": "/news/2026-09-28-we-won.html",
             "image": "/images/logo.png",
             "alt": "SEIU Local 503 logo",
@@ -901,7 +1045,7 @@ Showing 7 of 65 stories
             },
             "publishedAt": "2026-09-28",
             "createdAt": "2026-09-28",
-            "updatedAt": "2026-09-28",
+            "updatedAt": "2026-12-12",
             "featured": false,
             "language": "en"
           },
@@ -1019,7 +1163,7 @@ Showing 7 of 65 stories
           {
             "status": "published",
             "title": "How to register for OSU Strike School",
-            "description": "Follow these steps to select the correct OSU Strike School session in the state registration form and finish registering for Sept. 9.",
+            "description": "Registration for the September 9, 2026 OSU Strike School has ended. This guide preserves the original registration steps for the campaign archive.",
             "url": "/news/2026-09-01-how-to-register-for-osu-strike-school.html",
             "image": "/images/2026-bargaining-zoom-backgrounds.webp",
             "alt": "Purple 2026 Higher Education Bargaining graphic with raised fists and campus mascots.",
@@ -1042,7 +1186,7 @@ Showing 7 of 65 stories
           {
             "status": "published",
             "title": "Cómo registrarse para la Escuela de Huelga de OSU",
-            "description": "Sigue estos pasos para seleccionar la sesión correcta de la Escuela de Huelga de OSU en el formulario de registro estatal.",
+            "description": "El registro para la Escuela de Huelga de OSU del 9 de septiembre de 2026 terminó. Esta guía se conserva como parte del archivo de la campaña.",
             "url": "/news/es/2026-09-01-como-registrarse-escuela-huelga-osu.html",
             "image": "/images/2026-bargaining-zoom-backgrounds.webp",
             "alt": "Gráfico morado de la campaña de negociación de Educación Superior 2026 con puños levantados y mascotas universitarias.",
@@ -2048,7 +2192,7 @@ Showing 7 of 65 stories
           },
           {
             "title": "Your Voice, Our Contract: Bargaining Survey Reminder",
-            "description": "An update from the bargaining committee on the contract survey and the importance of members taking part.",
+            "description": "In November 2025, the bargaining committee asked members to share their priorities for the 2026 contract. The survey has closed.",
             "url": "/news/2025-11-03-bargaining-survey-update.html",
             "image": "/images/01d4b1b3-b65e-4614-9618-4eeba50f6407-Barg-Update.webp",
             "alt": "Graphic with text 'Bargaining Update' and SEIU 503 logo",
@@ -2062,7 +2206,7 @@ Showing 7 of 65 stories
             },
             "publishedAt": "2025-11-03",
             "createdAt": "2025-11-03",
-            "updatedAt": "2025-11-03",
+            "updatedAt": "2026-12-12",
             "featured": false
           },
           {
@@ -2105,7 +2249,7 @@ Showing 7 of 65 stories
           },
           {
             "title": "Make Your Voice Heard! The 2026 Bargaining Survey is Here!",
-            "description": "The SEIU 503 bargaining survey for the 2026 contract is now open. Share your priorities and help shape our negotiations with OSU management.",
+            "description": "The 2025 member survey helped shape bargaining priorities for the 2026 contract. The survey has ended and members have ratified the agreement.",
             "url": "/news/2025-10-01-bargaining-survey-live.html",
             "image": "/images/989fb357-b161-4ae0-a2b0-3b0ca7808420-seiu-salem.jpg",
             "alt": "SEIU members holding purple signs and marching in a large group",
@@ -2119,7 +2263,7 @@ Showing 7 of 65 stories
             },
             "publishedAt": "2025-10-01",
             "createdAt": "2025-10-01",
-            "updatedAt": "2025-10-01",
+            "updatedAt": "2026-12-12",
             "featured": false
           },
           {

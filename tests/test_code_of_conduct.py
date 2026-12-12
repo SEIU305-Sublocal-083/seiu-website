@@ -51,7 +51,7 @@ class CodeOfConductTests(unittest.TestCase):
 
         self.assertIn('href="/resources/code-of-conduct.html"', source)
         self.assertIn("SEIU 503 Code of Conduct", source)
-        self.assertIn("Showing 19 resources", source)
+        self.assertRegex(source, r'<a class="resource-card"[^>]*data-category="contract"[^>]*href="/resources/code-of-conduct.html"')
 
     def test_all_requested_short_urls_target_resource_page(self):
         entries = json.loads((ROOT / "data" / "short-urls.json").read_text(encoding="utf-8"))
