@@ -177,7 +177,7 @@ Use the draft-first workflow documented in `/DRAFTING_WORKFLOW.md`. Keep working
 
 The News and Events pages include browsable year and month archives generated from their JSON files. Only published stories appear in the news archive. Each calendar date keeps its own link, even when several dates share an event page.
 
-Templates now live in `/templates/` (subfolders for events, news, minutes, marketing, misc). Copy from there into `test-pages/` to start drafts.
+Copy a page template from `templates/` into `test-pages/` to start a draft. The event notice and memo email layouts are in `templates/marketing/`. For Mailchimp, open the [email template gallery](marketing/email-concepts/index.html) locally.
 
 ### Required flow
 
