@@ -13,9 +13,7 @@ PAGE = '''<!doctype html><html><head><style>body { color: black; }</style></head
 <header class="old"><nav>Old</nav></header>
 <main id="main-content"><article><header><h1>Article title</h1></header><p>Body copy</p></article></main>
 <footer class="old">Old footer</footer>
-<script>const mobileMenuButton = document.getElementById('mobile-menu-button');
-const mobileMenu = document.getElementById('mobile-menu');
-mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));</script>
+<script>document.getElementById('copy').addEventListener('click', copyPasscode);</script>
 </body></html>'''
 
 
@@ -62,8 +60,9 @@ class SyncSiteShellTests(unittest.TestCase):
         self.assertIn("<article><header><h1>Article title</h1></header><p>Body copy</p></article>", updated)
         self.assertIn('href="/privacy.html#analytics-controls">Tracking settings</a>', updated)
         self.assertIn("data-site-shell-menu-state-script", updated)
-        self.assertIn("event.stopImmediatePropagation()", updated)
-        self.assertIn("{ capture: true }", updated)
+        self.assertNotIn("stopImmediatePropagation", updated)
+        self.assertEqual(updated.count("getElementById('mobile-menu-button')"), 1)
+        self.assertIn("document.getElementById('copy').addEventListener('click', copyPasscode);", updated)
         self.assertIn("data-site-shell-menu-owner", updated)
         self.assertNotIn("Old footer", updated)
         self.assertIn('href="/"', updated)
@@ -71,6 +70,20 @@ class SyncSiteShellTests(unittest.TestCase):
         self.assertIn('href="/2026-bargaining/#documents"', updated)
         self.assertIn("Previous contract, 2022–2026 (PDF)", updated)
         self.assertNotIn('onclick="siteShellToggleMenu(this)"', updated)
+
+    def test_rejects_legacy_handlers_even_in_mixed_scripts(self):
+        for button in ("getElementById('mobile-menu-button')", 'querySelector("#mobile-menu-button")'):
+            with self.subTest(button=button):
+                source = PAGE.replace("</script>", f"const btn = document.{button}; btn.addEventListener('click', toggleMenu);</script>")
+                with self.assertRaisesRegex(ValueError, "page-level mobile menu handler"):
+                    shell.sync_source(source, "news/story.html")
+
+    def test_skip_link_is_above_the_sticky_header(self):
+        styles = (ROOT / "styles" / "site-shell.css").read_text(encoding="utf-8")
+        focus = styles.split('body > a[href="#main-content"]:focus {', 1)[1].split("}", 1)[0]
+        self.assertIn("position: fixed", focus)
+        self.assertIn("z-index: 100", focus)
+        self.assertIn("outline:", focus)
 
     def test_adds_canonical_shell_and_handler_to_redirect_stub(self):
         page = '<!doctype html><html><head></head><body class="flex"><main id="main-content">Redirect</main></body></html>'

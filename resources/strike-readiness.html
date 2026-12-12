@@ -4,7 +4,7 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="See how OSU classified workers prepared their households, records and contacts for the September 2026 strike that was called off after an agreement.">
   <meta name="author" content="SEIU Local 503 at OSU"><title>Strike Readiness for OSU Classified Staff (2026 archive) - SEIU Local 503, OSU</title>
-  <link rel="stylesheet" href="/styles/tailwind.css"><link rel="stylesheet" href="/styles/fonts.css"><link rel="stylesheet" href="/styles/site-shell.css?v=20261006-ratification"><link rel="stylesheet" href="/styles/strike-readiness.css?v=20260919">
+  <link rel="stylesheet" href="/styles/tailwind.css"><link rel="stylesheet" href="/styles/fonts.css"><link rel="stylesheet" href="/styles/site-shell.css?v=20261212-navigation"><link rel="stylesheet" href="/styles/strike-readiness.css?v=20260919">
   <link rel="icon" href="/images/logo.png" type="image/png"><link rel="canonical" href="https://www.local083.org/resources/strike-readiness.html">
   <meta property="og:type" content="website"><meta property="og:site_name" content="SEIU Local 503 at Oregon State University"><meta property="og:url" content="https://www.local083.org/resources/strike-readiness.html"><meta property="og:title" content="Strike Readiness for OSU Classified Staff (2026 archive)"><meta property="og:description" content="See how OSU classified workers prepared their households, records and contacts for the September 2026 strike that was called off after an agreement."><meta property="og:image" content="https://www.local083.org/images/card.webp">
   <meta name="twitter:url" content="https://www.local083.org/resources/strike-readiness.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Strike Readiness for OSU Classified Staff (2026 archive)"><meta name="twitter:description" content="See how OSU classified workers prepared their households, records and contacts for the September 2026 strike that was called off after an agreement."><meta name="twitter:image" content="https://www.local083.org/images/card.webp">
@@ -51,7 +51,8 @@
         <noscript><style>
             @media (max-width: 1023px) {
                 [data-site-shell-header] { position:static; }
-                [data-site-shell-header] #mobile-menu { display:block; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu { display:flex; flex-wrap:wrap; justify-content:center; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu a { padding:0.625rem 0.75rem; font-size:1rem; line-height:1.5; }
                 [data-site-shell-header] #mobile-menu-button { display:none; }
             }
         </style></noscript>
@@ -64,27 +65,22 @@
 
             const setOpen = (open) => {
                 menu.classList.toggle('hidden', !open);
-                menu.classList.remove('is-open');
                 button.setAttribute('aria-expanded', String(open));
                 button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             };
 
-            button.addEventListener('click', (event) => {
-                event.stopImmediatePropagation();
+            button.addEventListener('click', () => {
                 setOpen(button.getAttribute('aria-expanded') !== 'true');
-            }, { capture: true });
+            });
             menu.addEventListener('click', (event) => {
                 if (!event.target.closest('a')) return;
-                event.stopImmediatePropagation();
                 setOpen(false);
-            }, { capture: true });
+            });
             document.addEventListener('keydown', (event) => {
                 if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
-                event.stopImmediatePropagation();
                 setOpen(false);
                 button.focus();
-            }, { capture: true });
-            setOpen(false);
+            });
         })();
     </script>
 <!-- SITE SHELL: HEADER END -->

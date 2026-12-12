@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish due Local 083 news in Oregon local time and rebuild the static site."""
+"""Publish due Local 083 news, close dated actions and rebuild the static site."""
 
 from __future__ import annotations
 
@@ -11,6 +11,9 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from generate_static_content import event_end, homepage_events
+from expire_promotions import expire_campaign, expire_news, expired_pages
+
 
 ROOT = Path(__file__).resolve().parent.parent
 NEWS_JSON = ROOT / "news" / "news.json"
@@ -20,7 +23,7 @@ BASE_URL = "https://www.local083.org"
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dry-run", action="store_true", help="Report due stories without changing files.")
+    parser.add_argument("--dry-run", action="store_true", help="Report due stories and expirations without changing files.")
     parser.add_argument("--now", help="Override current time with an ISO timestamp for testing.")
     return parser.parse_args()
 
@@ -64,22 +67,45 @@ def main() -> int:
     now = local_now(args.now)
     news = json.loads(NEWS_JSON.read_text(encoding="utf-8"))
     due = [item for item in news if item.get("status") == "scheduled" and due_on(item) <= now]
-    if not due:
-        print(f"No scheduled news is due as of {now.isoformat()}")
+    for item in due:
+        item["status"] = "published"
+
+    campaign_path = ROOT / "data" / "current-action.json"
+    campaign = json.loads(campaign_path.read_text(encoding="utf-8"))
+    closed_slots = expire_campaign(campaign, now)
+    closed_stories = expire_news(news, now)
+    closed_pages = expired_pages(ROOT, now)
+    events_path = ROOT / "events" / "events.json"
+    calendar = json.loads(events_path.read_text(encoding="utf-8"))
+    elapsed = [end for event in homepage_events(calendar) if (end := event_end(event)) <= now]
+    if not (due or closed_slots or closed_stories or closed_pages or elapsed):
+        print(f"No scheduled changes are due as of {now.isoformat()}")
         return 0
 
-    print("Due for publication:")
     for item in due:
-        print(f"- {item['publishedAt']}: {item['title']}")
+        print(f"Publish {item['publishedAt']}: {item['title']}")
+    for slot in closed_slots:
+        print(f"Switch to fallback campaign: {slot}")
+    for url in closed_stories:
+        print(f"End news promotion: {url}")
+    for page in closed_pages:
+        print(f"Close dated actions: {page.relative_to(ROOT)}")
+    if elapsed:
+        calendar["homepageAsOf"] = max(elapsed).isoformat()
+        print(f"Retire homepage event cards through {calendar['homepageAsOf']}")
     if args.dry_run:
         return 0
 
+    for page, source in closed_pages.items():
+        page.write_text(source, encoding="utf-8")
     for item in due:
-        item["status"] = "published"
-        page = ROOT / item["url"].lstrip("/")
-        remove_noindex(page)
-
-    NEWS_JSON.write_text(json.dumps(news, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        remove_noindex(ROOT / item["url"].lstrip("/"))
+    if elapsed:
+        events_path.write_text(json.dumps(calendar, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if due or closed_stories:
+        NEWS_JSON.write_text(json.dumps(news, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if closed_slots:
+        campaign_path.write_text(json.dumps(campaign, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     run(["python3", "scripts/build_site.py"])
     run(["python3", "scripts/site_quality_check.py", "--strict-placeholders"])
 
@@ -89,7 +115,7 @@ def main() -> int:
         absolute = f"{BASE_URL}{item['url']}"
         if absolute not in sitemap or absolute not in rss:
             raise RuntimeError(f"Published story missing from sitemap or RSS: {absolute}")
-    print(f"Published {len(due)} scheduled story/stories at {now.isoformat()}")
+    print(f"Applied scheduled changes as of {now.isoformat()}")
     return 0
 
 

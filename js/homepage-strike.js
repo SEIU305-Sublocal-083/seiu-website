@@ -67,18 +67,28 @@
         lastPhase = state.phase;
     }
 
+    let interval;
+    function refresh() {
+        clearInterval(interval);
+        if (document.hidden) return;
+        render();
+        if (config && timer.dataset.state !== 'update') interval = setInterval(render, 1000);
+    }
+
     document.addEventListener('local083:homepage-action', event => {
         const action = event.detail;
         if (!action?.strikeClock) {
+            clearInterval(interval);
             config = null;
+            document.querySelector('[data-strike-update-link]').hidden = true;
             timer.hidden = true;
             document.querySelectorAll('[data-strike-mobilization]').forEach(element => { element.hidden = false; });
             return;
         }
         config = { clock: action.strikeClock, headline: action.headline, summary: action.summary };
-        render();
+        document.querySelector('[data-strike-update-link]').hidden = false;
+        refresh();
     });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
-    render();
-    setInterval(() => { if (!document.hidden) render(); }, 1000);
+    document.addEventListener('visibilitychange', refresh);
+    refresh();
 })();

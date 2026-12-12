@@ -6,7 +6,7 @@
     <meta name="description" content="View upcoming Local 083 membership meetings, Contract Action Team meetings, bargaining actions and community events for OSU classified workers.">
     <meta name="author" content="SEIU Local 503 at Oregon State University">
     <title>Events Calendar - SEIU Local 503 at Oregon State University</title>
-        <link rel="stylesheet" href="/styles/site-shell.css?v=20261006-ratification">
+        <link rel="stylesheet" href="/styles/site-shell.css?v=20261212-navigation">
 <style>html{background:#f8fafc;}</style>
     <link rel="stylesheet" href="/styles/tailwind.css">
     <link rel="stylesheet" href="/styles/archive.css">
@@ -351,6 +351,7 @@
         .calendar-grid {
             display: grid;
             grid-template-columns: repeat(7, minmax(7.25rem, 1fr));
+            grid-template-rows: auto repeat(var(--weeks, 5), minmax(8.35rem, auto));
             min-width: 54rem;
         }
 
@@ -372,7 +373,6 @@
             background: #fff;
             border-bottom: 1px solid #e5e7eb;
             border-right: 1px solid #e5e7eb;
-            min-height: 8.35rem;
             padding: 0.62rem;
             position: relative;
         }
@@ -691,6 +691,10 @@
 
         .calendar-help a { color: var(--brand-purple); font-weight: 800; text-decoration: underline; text-underline-offset: 0.22rem; }
 
+        @media (max-width: 1279px) {
+            .calendar-day, .event-chip { padding: 0.35rem; }
+        }
+
         @media (max-width: 1023px) {
             .events-masthead { grid-template-columns: minmax(0, 1fr) 16rem; }
         }
@@ -707,7 +711,6 @@
             .calendar-control.today-control { flex: 1; }
             .view-controls { width: 100%; }
             .view-controls button { flex: 1; }
-            .calendar-day { min-height: 7.6rem; }
             .past-list { grid-template-columns: 1fr; }
             .past-item { min-height: 10.5rem; }
             .past-item + .past-item { border-left: 0; border-top: 1px solid #ddd6fe; }
@@ -757,7 +760,8 @@
         <noscript><style>
             @media (max-width: 1023px) {
                 [data-site-shell-header] { position:static; }
-                [data-site-shell-header] #mobile-menu { display:block; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu { display:flex; flex-wrap:wrap; justify-content:center; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu a { padding:0.625rem 0.75rem; font-size:1rem; line-height:1.5; }
                 [data-site-shell-header] #mobile-menu-button { display:none; }
             }
         </style></noscript>
@@ -770,27 +774,22 @@
 
             const setOpen = (open) => {
                 menu.classList.toggle('hidden', !open);
-                menu.classList.remove('is-open');
                 button.setAttribute('aria-expanded', String(open));
                 button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             };
 
-            button.addEventListener('click', (event) => {
-                event.stopImmediatePropagation();
+            button.addEventListener('click', () => {
                 setOpen(button.getAttribute('aria-expanded') !== 'true');
-            }, { capture: true });
+            });
             menu.addEventListener('click', (event) => {
                 if (!event.target.closest('a')) return;
-                event.stopImmediatePropagation();
                 setOpen(false);
-            }, { capture: true });
+            });
             document.addEventListener('keydown', (event) => {
                 if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
-                event.stopImmediatePropagation();
                 setOpen(false);
                 button.focus();
-            }, { capture: true });
-            setOpen(false);
+            });
         })();
     </script>
 <!-- SITE SHELL: HEADER END -->
@@ -856,6 +855,20 @@ December 2026
                                     <div class="weekday" role="columnheader">Sat</div>
                                 </div>
                             </div>
+                            <script data-cfasync="false">
+                                // Reserve the current month's rows before the event data and archive script load.
+                                const calendarGrid = document.getElementById('calendar-grid');
+                                const runtimeToday = new Date();
+                                const defaultMonth = new Date(runtimeToday.getFullYear(), runtimeToday.getMonth(), 1);
+                                const setCalendarRows = (monthStart) => {
+                                    const firstWeekday = monthStart.getDay();
+                                    const daysInMonth = new Date(monthStart.getFullYear(), monthStart.getMonth() + 1, 0).getDate();
+                                    const weeks = Math.ceil((firstWeekday + daysInMonth) / 7);
+                                    calendarGrid.style.setProperty('--weeks', weeks);
+                                    return { firstWeekday, daysInMonth, totalCells: weeks * 7 };
+                                };
+                                setCalendarRows(defaultMonth);
+                            </script>
                         </div>
                         <div class="calendar-note" aria-label="Event type legend">
                             <span class="legend-item"><span class="legend-icon legend-membership" aria-hidden="true">◎</span>Membership meeting</span>
@@ -2161,7 +2174,6 @@ December 2026
         ];
 
         const monthLabel = document.getElementById('month-label');
-        const calendarGrid = document.getElementById('calendar-grid');
         const agendaList = document.getElementById('agenda-list');
         const introCountNumber = document.getElementById('intro-count-number');
         const introCountLabel = document.getElementById('intro-count-label');
@@ -2172,11 +2184,9 @@ December 2026
         const monthViewButton = document.getElementById('month-view-button');
         const agendaViewButton = document.getElementById('agenda-view-button');
         const reduceViewMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const runtimeToday = new Date();
-        const defaultMonth = new Date(runtimeToday.getFullYear(), runtimeToday.getMonth(), 1);
         let activeMonth = new Date(defaultMonth);
         let activeCalendarView = 'month';
-        let calendarEvents = fallbackEvents;
+        const calendarEvents = fallbackEvents.filter(event => event.date && event.title && event.url);
 
         // ⚡ Bolt: Cache Intl.DateTimeFormat objects to drastically reduce instantiation overhead inside render loops
         const monthYearFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
@@ -2253,10 +2263,8 @@ December 2026
             const year = activeMonth.getFullYear();
             const month = activeMonth.getMonth();
             const label = monthYearFormatter.format(activeMonth);
-            const firstWeekday = new Date(year, month, 1).getDay();
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const { firstWeekday, daysInMonth, totalCells } = setCalendarRows(activeMonth);
             const daysInPreviousMonth = new Date(year, month, 0).getDate();
-            const totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
             const currentEvents = eventsForMonth(year, month);
             const dayCells = [];
 
@@ -2302,7 +2310,6 @@ December 2026
                 calendarRows.push(`<div class="calendar-row" role="row">${dayCells.slice(index, index + 7).join('')}</div>`);
             }
 
-            monthLabel.textContent = label;
             calendarGrid.innerHTML = `
                 <div class="calendar-row" role="row">
                     <div class="weekday" role="columnheader">Sun</div>
@@ -2316,6 +2323,9 @@ December 2026
                 ${calendarRows.join('')}
             `;
 
+            // Keep the generated agenda and summary when the calendar opens on its snapshot month.
+            if (monthLabel.textContent.trim() === label) return;
+            monthLabel.textContent = label;
             const monthName = monthOnlyFormatter.format(activeMonth);
             introCountNumber.textContent = String(currentEvents.length);
             introCountLabel.textContent = `${currentEvents.length === 1 ? 'event' : 'events'} announced in ${monthName}`;
@@ -2433,61 +2443,27 @@ December 2026
         monthViewButton.addEventListener('click', () => setView('month'));
         agendaViewButton.addEventListener('click', () => setView('agenda'));
 
+        let archiveDay;
         const renderPastArchive = () => {
-            if (window.Local083EventArchive) {
-                document.getElementById('past-events-list').innerHTML =
-                    window.Local083EventArchive.renderPastEvents(calendarEvents);
-            }
+            const archive = window.Local083EventArchive;
+            if (!archive) return;
+            const today = archive.pacificDate();
+            if (archiveDay === today) return;
+            archiveDay = today;
+
+            const list = document.getElementById('past-events-list');
+            const cards = list.querySelectorAll('.past-item');
+            const past = archive.selectPastEvents(calendarEvents, today);
+            if (cards.length === past.length && past.every((event, index) =>
+                cards[index].getAttribute('href') === event.url &&
+                cards[index].querySelector('time').dateTime === event.date)) return;
+            list.innerHTML = archive.renderPastEvents(past, today);
         };
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) renderPastArchive();
         });
         renderCalendar();
         renderPastArchive();
-
-        fetch('/events/events.json')
-            .then((response) => {
-                if (!response.ok) throw new Error(`Events request failed with ${response.status}`);
-                return response.json();
-            })
-            .then((payload) => {
-                const events = Array.isArray(payload) ? payload : payload.events;
-                if (Array.isArray(events)) {
-                    calendarEvents = events.filter((event) => event.date && event.title && event.url);
-                    renderCalendar();
-                    renderPastArchive();
-                }
-            })
-            .catch(() => {
-                calendarEvents = fallbackEvents;
-            });
-
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        mobileMenuButton.addEventListener('click', () => {
-            const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
-            mobileMenuButton.setAttribute('aria-expanded', String(!isExpanded));
-            mobileMenuButton.setAttribute('aria-label', isExpanded ? 'Open menu' : 'Close menu');
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        document.querySelectorAll('#mobile-menu a').forEach((link) => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileMenuButton.setAttribute('aria-expanded', 'false');
-                mobileMenuButton.setAttribute('aria-label', 'Open menu');
-            });
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && mobileMenuButton.getAttribute('aria-expanded') === 'true') {
-                mobileMenu.classList.add('hidden');
-                mobileMenuButton.setAttribute('aria-expanded', 'false');
-                mobileMenuButton.setAttribute('aria-label', 'Open menu');
-                mobileMenuButton.focus();
-            }
-        });
     </script>
 </body>
 </html>

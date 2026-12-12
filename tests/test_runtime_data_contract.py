@@ -1,33 +1,55 @@
 import json
 import re
+import sys
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from generate_static_content import event_end
 
 
 class RuntimeDataContractTests(unittest.TestCase):
     def source(self, relative_path: str) -> str:
         return (ROOT / relative_path).read_text(encoding="utf-8")
 
-    def test_every_browser_news_feed_requires_published_status(self):
+    def test_home_uses_generated_news_and_browser_feeds_require_published_status(self):
         index = self.source("index.html")
         newsroom = self.source("news.html")
         legacy_feed = self.source("js/news.js")
 
-        self.assertIn("(item.status || 'published') === 'published'", index)
+        self.assertNotIn("/news/news.json", index)
+        self.assertNotRegex(newsroom, r"""fetch\(['"]/news/news\.json""")
+        start = newsroom.index("const fallbackNews = ") + len("const fallbackNews = ")
+        articles, _ = json.JSONDecoder().raw_decode(newsroom[start:])
+        published = [item for item in json.loads(self.source("news/news.json"))
+                     if item.get("status", "published") == "published"]
+        self.assertEqual(articles, sorted(published, key=lambda item: item.get("publishedAt", ""), reverse=True))
+        self.assertIn("safeCapture('home_news_loaded'", index)
+        self.assertIn("document.querySelectorAll('#news-grid-container .news-card').length", index)
         self.assertIn("if (status !== 'published') return false;", newsroom)
         self.assertIn("if (status !== 'published') return false;", legacy_feed)
 
-    def test_browser_event_feeds_accept_versioned_payload(self):
+    def test_calendar_uses_the_build_snapshot_without_an_extra_download(self):
         index = self.source("index.html")
         calendar = self.source("events.html")
+        payload = json.loads(self.source("events/events.json"))
 
-        self.assertIn("eventsPayload.events", index)
-        self.assertIn("payload.events", calendar)
-        self.assertIn("Array.isArray(events)", index)
-        self.assertIn("Array.isArray(events)", calendar)
+        start = calendar.index("const fallbackEvents = ") + len("const fallbackEvents = ")
+        events, _ = json.JSONDecoder().raw_decode(calendar[start:])
+        self.assertEqual(events, payload["events"])
+        self.assertNotRegex(index + calendar, r"""fetch\(['"]/events/events\.json""")
+        self.assertIn("data-events-empty", index)
+        upcoming = [item for item in events if item["date"] >= payload["asOf"]]
+        if "homepageAsOf" in payload:
+            cutoff = datetime.fromisoformat(payload["homepageAsOf"])
+            upcoming = [item for item in upcoming if event_end(item) > cutoff]
+        cards = re.findall(r'<article [^>]*data-event-end="[^"]+"[^>]*>', index)
+        self.assertEqual(len(cards), len(upcoming))
+        self.assertEqual(sum(" hidden" not in card for card in cards), min(2, len(upcoming)))
 
     def test_ratification_retires_the_pre_settlement_email_action(self):
         payload = json.loads(self.source("data/current-action.json"))

@@ -44,10 +44,16 @@ STYLE_RE = re.compile(r"<style\b", re.IGNORECASE)
 TAILWIND_LINK_RE = re.compile(
     r"<link\b[^>]*href=[\"']/styles/tailwind\.css[\"'][^>]*>", re.IGNORECASE
 )
-SHELL_STYLES_URL = "/styles/site-shell.css?v=20261006-ratification"
+SHELL_STYLES_URL = "/styles/site-shell.css?v=20261212-navigation"
 SHELL_STYLES_LINK_RE = re.compile(
     r"<link\b[^>]*href=[\"']/styles/site-shell\.css(?:\?[^\"\']*)?[\"'][^>]*>", re.IGNORECASE
 )
+INLINE_SCRIPT_RE = re.compile(r"<script\b[^>]*>(.*?)</script\s*>", re.DOTALL | re.IGNORECASE)
+MENU_BUTTON_RE = re.compile(
+    r"""\b(?:getElementById\(\s*["']|querySelector\(\s*["']#)mobile-menu-button["']"""
+)
+
+
 def active_section(relative_path: str) -> str | None:
     """Return the main-navigation section for a public path."""
 
@@ -94,9 +100,6 @@ def render_header(relative_path: str) -> str:
         f"            {nav_link(label, href, key, active, mobile=True)}"
         for label, href, key in NAV_ITEMS
     )
-    # The canonical handler runs in the capture phase and stops older page-level
-    # menu listeners from firing. That gives every public page one effective
-    # menu implementation without risking broad edits to unrelated page scripts.
     menu_script = f"""
     <script data-site-shell-menu-state-script>
         (() => {{
@@ -106,27 +109,22 @@ def render_header(relative_path: str) -> str:
 
             const setOpen = (open) => {{
                 menu.classList.toggle('hidden', !open);
-                menu.classList.remove('is-open');
                 button.setAttribute('aria-expanded', String(open));
                 button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             }};
 
-            button.addEventListener('click', (event) => {{
-                event.stopImmediatePropagation();
+            button.addEventListener('click', () => {{
                 setOpen(button.getAttribute('aria-expanded') !== 'true');
-            }}, {{ capture: true }});
+            }});
             menu.addEventListener('click', (event) => {{
                 if (!event.target.closest('a')) return;
-                event.stopImmediatePropagation();
                 setOpen(false);
-            }}, {{ capture: true }});
+            }});
             document.addEventListener('keydown', (event) => {{
                 if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
-                event.stopImmediatePropagation();
                 setOpen(false);
                 button.focus();
-            }}, {{ capture: true }});
-            setOpen(false);
+            }});
         }})();
     </script>"""
     return f"""{HEADER_START}
@@ -149,7 +147,8 @@ def render_header(relative_path: str) -> str:
         <noscript><style>
             @media (max-width: 1023px) {{
                 [data-site-shell-header] {{ position:static; }}
-                [data-site-shell-header] #mobile-menu {{ display:block; position:static; max-height:none; }}
+                [data-site-shell-header] #mobile-menu {{ display:flex; flex-wrap:wrap; justify-content:center; position:static; max-height:none; }}
+                [data-site-shell-header] #mobile-menu a {{ padding:0.625rem 0.75rem; font-size:1rem; line-height:1.5; }}
                 [data-site-shell-header] #mobile-menu-button {{ display:none; }}
             }}
         </style></noscript>
@@ -270,7 +269,6 @@ def sync_source(source: str, relative_path: str) -> str:
     header_span = None if had_marked_header else element_span(
         source, "header", body.end(), main.start() if main else None
     )
-    shell_less = not had_marked_header and header_span is None
 
     header = render_header(relative_path)
     if had_marked_header:
@@ -305,6 +303,11 @@ def sync_source(source: str, relative_path: str) -> str:
         source,
         count=1,
     )
+    # Refuse competing handlers from copied pages without rewriting unrelated JS.
+    outside_header = MARKED_HEADER_RE.sub("", source)
+    for script in INLINE_SCRIPT_RE.finditer(outside_header):
+        if MENU_BUTTON_RE.search(script[1]) and "addEventListener" in script[1]:
+            raise ValueError("Remove the page-level mobile menu handler. The shared header owns it.")
     return source
 
 

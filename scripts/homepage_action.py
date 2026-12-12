@@ -3,6 +3,8 @@
 import html
 import json
 
+from responsive_images import ROOT, image_data
+
 
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -17,10 +19,32 @@ def cta(action, position, style):
             f' data-ph-metadata="{esc(json.dumps(analytics.get("metadata", {})))}">{esc(item["label"])}</a>')
 
 
-def render_hero(action):
+def render_hero(action, root=ROOT, *, fallback=None):
+    hero = render_hero_content(action, root)
+    # Ordinary announcements are complete in the generated HTML. Only live
+    # campaigns and dated slots need to check for a change while the page is open.
+    clock = action.get("strikeClock")
+    live = clock.get("status") == "confirmed" if clock else action.get("liveUpdates") is True
+    until = action.get("visibility", {}).get("until")
+    if until and fallback:
+        expiry = json.dumps({"until": until, "fallback": fallback}, ensure_ascii=False).replace("<", "\\u003c")
+        hero += f'\n        <script type="application/json" id="homepage-action-expiry">{expiry}</script>'
+    if live or until:
+        mode = "live" if live else "dated"
+        hero += f'\n        <script src="/js/current-action.js?v=20261212" data-campaign="{mode}" defer></script>'
+    if clock:
+        hero += '\n        <script src="/js/homepage-strike.js?v=20261212" defer></script>'
+    return hero
+
+
+def render_hero_content(action, root):
+    image = action["image"]
+    srcset = image_data(image["src"], root, backdrop=True)["srcset"]
+    responsive = f' srcset="{esc(srcset)}" sizes="100vw"' if srcset else ""
+    backdrop = (f'<img class="home-strike-backdrop" src="{esc(image["src"])}"{responsive} alt="" aria-hidden="true"'
+                f' width="{image["width"]}" height="{image["height"]}" decoding="async" fetchpriority="high" data-action-image>')
     if action.get("type") == "ratification":
-        image = action["image"]
-        return f'''<img class="home-strike-backdrop" src="{esc(image['src'])}" alt="" aria-hidden="true" width="{image['width']}" height="{image['height']}" decoding="async" fetchpriority="high" data-action-image>
+        return f'''{backdrop}
         <div class="ratification-wrap">
           <p class="ratification-kicker" data-action-eyebrow>{esc(action['eyebrow'])}</p>
           <h1 class="home-strike-title" data-action-headline>{esc(action['headline'])}</h1>
@@ -28,8 +52,7 @@ def render_hero(action):
           <div class="home-strike-ctas">{cta(action, 'primary', 'btn-primary')}{cta(action, 'secondary', 'btn-secondary')}</div>
         </div>'''
     if action.get("type") == "contract_victory":
-        image = action["image"]
-        return f'''<img class="home-strike-backdrop" src="{esc(image['src'])}" alt="" aria-hidden="true" width="{image['width']}" height="{image['height']}" decoding="async" fetchpriority="high" data-action-image>
+        return f'''{backdrop}
         <div class="container mx-auto px-6 home-strike-inner">
           <div class="home-strike-grid">
            <div class="home-strike-copy">
@@ -51,11 +74,10 @@ def render_hero(action):
     inactive = clock["status"] != "confirmed"
     headline = clock.get("resolutionHeadline", "STRIKE UPDATE") if inactive else action["headline"]
     summary = clock.get("resolutionMessage", "Read our union’s latest instructions before reporting to work or a picket line.") if inactive else action["summary"]
-    image = action["image"]
     config = json.dumps({"clock": clock, "headline": action["headline"], "summary": action["summary"]}, ensure_ascii=False).replace("<", "\\u003c")
     details = "\n".join(f'<div><dt>{esc(item["label"])}</dt><dd>{esc(item["value"])}</dd></div>' for item in action["details"])
     hidden = ' hidden' if inactive else ''
-    return f'''        <img class="home-strike-backdrop" src="{esc(image['src'])}" alt="" aria-hidden="true" width="{image['width']}" height="{image['height']}" decoding="async" fetchpriority="high" data-action-image>
+    return f'''        {backdrop}
         <div class="container mx-auto px-6 home-strike-inner">
             <div class="home-strike-grid">
                 <div class="home-strike-copy">

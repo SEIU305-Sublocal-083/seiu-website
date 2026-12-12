@@ -10,7 +10,7 @@
     <link rel="icon" href="/images/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="/images/logo.png">
 <link rel="stylesheet" href="/styles/fonts.css">
-        <link rel="stylesheet" href="/styles/site-shell.css?v=20261006-ratification">
+        <link rel="stylesheet" href="/styles/site-shell.css?v=20261212-navigation">
 <style>
         :root {
             --brand-purple-dark: #4C1D95; /* Deep Purple */
@@ -153,7 +153,8 @@
         <noscript><style>
             @media (max-width: 1023px) {
                 [data-site-shell-header] { position:static; }
-                [data-site-shell-header] #mobile-menu { display:block; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu { display:flex; flex-wrap:wrap; justify-content:center; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu a { padding:0.625rem 0.75rem; font-size:1rem; line-height:1.5; }
                 [data-site-shell-header] #mobile-menu-button { display:none; }
             }
         </style></noscript>
@@ -166,73 +167,71 @@
 
             const setOpen = (open) => {
                 menu.classList.toggle('hidden', !open);
-                menu.classList.remove('is-open');
                 button.setAttribute('aria-expanded', String(open));
                 button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             };
 
-            button.addEventListener('click', (event) => {
-                event.stopImmediatePropagation();
+            button.addEventListener('click', () => {
                 setOpen(button.getAttribute('aria-expanded') !== 'true');
-            }, { capture: true });
+            });
             menu.addEventListener('click', (event) => {
                 if (!event.target.closest('a')) return;
-                event.stopImmediatePropagation();
                 setOpen(false);
-            }, { capture: true });
+            });
             document.addEventListener('keydown', (event) => {
                 if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
-                event.stopImmediatePropagation();
                 setOpen(false);
                 button.focus();
-            }, { capture: true });
-            setOpen(false);
+            });
         })();
     </script>
 <!-- SITE SHELL: HEADER END -->
 
-    <!-- Page Header -->
-    <section class="bg-brand-purple-light border-b border-border-color">
-        <div class="container mx-auto px-6 py-16 text-center">
-            <h1 class="text-5xl font-bold">Your Union Stewards</h1>
-            <p class="mt-4 text-lg text-text-secondary max-w-3xl mx-auto">Your first line of defense and support in the workplace.</p>
-        </div>
-    </section>
+    <main id="main-content" tabindex="-1">
+        <section class="bg-brand-purple-light border-b border-border-color">
+            <div class="container mx-auto px-6 py-16 text-center">
+                <h1 class="text-5xl font-bold">Your Union Stewards</h1>
+                <p class="mt-4 text-lg text-text-secondary max-w-3xl mx-auto">Your first line of defense and support in the workplace.</p>
+                <a href="mailto:083stewards@seiu503.org" class="btn btn-primary inline-block mt-6" data-ph-event="steward_contact_click" data-ph-label="Steward Page Email Steward" data-ph-metadata='{"placement":"hero"}'>Email a Steward</a>
+                <p class="mt-3 text-text-secondary">083stewards@seiu503.org</p>
+            </div>
+        </section>
 
-    <main id="main-content" class="container mx-auto px-6 py-16">
-        <article class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl border border-border-color">
-            <div class="prose max-w-none text-text-secondary text-lg leading-relaxed space-y-8">
+        <div class="container mx-auto px-6 py-16">
+            <article class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl border border-border-color">
+                <div class="prose max-w-none text-text-secondary text-lg leading-relaxed space-y-8">
 
-                <h2 class="text-3xl font-bold text-brand-purple-dark border-b border-border-color pb-2">What is a Union Steward?</h2>
-                <p>A steward is a coworker in your workplace who has volunteered to be a trained representative for our union. They are the backbone of our local, serving as the primary link between members, management, and our union leadership. Stewards are not outside officials; they are your colleagues who are dedicated to ensuring our contract is respected and our rights are protected.</p>
+                    <h2 class="text-3xl font-bold text-brand-purple-dark border-b border-border-color pb-2">What is a Union Steward?</h2>
+                    <p>A steward is a coworker in your workplace who has volunteered to be a trained representative for our union. They are the backbone of our local, serving as the primary link between members, management, and our union leadership. Stewards are not outside officials; they are your colleagues who are dedicated to ensuring our contract is respected and our rights are protected.</p>
 
-                <h2 class="text-3xl font-bold text-brand-purple-dark border-b border-border-color pb-2">What Can a Steward Do For You?</h2>
-                <p>Your steward is your first point of contact for any questions or problems you may have at work. They are trained to help with a wide range of issues, including:</p>
-                <ul class="list-disc pl-5 space-y-3">
-                    <li><strong>Answering Questions:</strong> Help you understand your rights under our Collective Bargaining Agreement.</li>
-                    <li><strong>Contract Enforcement:</strong> Ensure management is following the rules of our contract.</li>
-                    <li><strong>Representation:</strong> Represent you in investigatory meetings with management that could lead to discipline (your <a href="/resources/weingarten-rights.html" class="text-brand-purple hover:underline">Weingarten Rights</a>).</li>
-                    <li><strong>Problem Solving:</strong> Help you resolve workplace conflicts or issues with your supervisor informally.</li>
-                    <li><strong>Filing Grievances:</strong> Guide you through the formal grievance process if an issue cannot be resolved informally.</li>
-                    <li><strong>Organizing:</strong> Keep you informed about union activities and help organize coworkers to build power in the workplace.</li>
-                </ul>
+                    <h2 class="text-3xl font-bold text-brand-purple-dark border-b border-border-color pb-2">What Can a Steward Do For You?</h2>
+                    <p>Your steward is your first point of contact for any questions or problems you may have at work. They are trained to help with a wide range of issues, including:</p>
+                    <ul class="list-disc pl-5 space-y-3">
+                        <li><strong>Answering Questions:</strong> Help you understand your rights under our Collective Bargaining Agreement.</li>
+                        <li><strong>Contract Enforcement:</strong> Ensure management is following the rules of our contract.</li>
+                        <li><strong>Representation:</strong> Represent you in investigatory meetings with management that could lead to discipline (your <a href="/resources/weingarten-rights.html" class="text-brand-purple hover:underline">Weingarten Rights</a>).</li>
+                        <li><strong>Problem Solving:</strong> Help you resolve workplace conflicts or issues with your supervisor informally.</li>
+                        <li><strong>Filing Grievances:</strong> Guide you through the formal grievance process if an issue cannot be resolved informally.</li>
+                        <li><strong>Organizing:</strong> Keep you informed about union activities and help organize coworkers to build power in the workplace.</li>
+                    </ul>
 
-                <h2 class="text-3xl font-bold text-brand-purple-dark border-b border-border-color pb-2">How to Contact a Steward</h2>
-                <p>If you have a question, are facing a workplace issue, or have been called into a meeting with your supervisor, don't hesitate to reach out. You can contact the Steward Council directly via email.</p>
+                    <h2 class="text-3xl font-bold text-brand-purple-dark border-b border-border-color pb-2">How to Contact a Steward</h2>
+                    <p>If you have a question, are facing a workplace issue, or have been called into a meeting with your supervisor, don't hesitate to reach out. You can contact the Steward Council directly via email.</p>
 
-                <div class="bg-brand-purple-light p-6 rounded-lg border-l-4 border-brand-purple">
-                    <p class="text-lg text-text-secondary">You can reach out at any time. The more information and documentation you can provide (like emails, dates, and names), the better your steward can assist you.</p>
+                    <div class="bg-brand-purple-light p-6 rounded-lg border-l-4 border-brand-purple">
+                        <p class="text-lg text-text-secondary">You can reach out at any time. The more information and documentation you can provide (like emails, dates, and names), the better your steward can assist you.</p>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Action CTA -->
-            <div class="mt-12 text-center border-t border-border-color pt-8">
-                <h3 class="text-2xl font-bold">Have a Question or Need Support?</h3>
-                <p class="text-text-secondary my-4">Your stewards have your back. Send an email to get in touch with a trained representative.</p>
-                <a href="mailto:083stewards@seiu503.org" class="btn btn-primary" data-ph-event="steward_contact_click" data-ph-label="Steward Page Email Steward">Email the Steward</a>
-            </div>
+                <!-- Action CTA -->
+                <div class="mt-12 text-center border-t border-border-color pt-8">
+                    <h3 class="text-2xl font-bold">Have a Question or Need Support?</h3>
+                    <p class="text-text-secondary my-4">Your stewards have your back. Send an email to get in touch with a trained representative.</p>
+                    <a href="mailto:083stewards@seiu503.org" class="btn btn-primary" data-ph-event="steward_contact_click" data-ph-label="Steward Page Email Steward">Email the Steward</a>
+                </div>
 
-        </article>
+            </article>
+        </div>
     </main>
 
     <!-- Footer -->
@@ -285,26 +284,5 @@
         </div>
     </footer>
 <!-- SITE SHELL: FOOTER END -->
-
-    <script>
-        // --- Mobile Menu Toggle ---
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const navLinks = document.querySelectorAll('#mobile-menu a');
-
-        mobileMenuButton.addEventListener('click', () => {
-            const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
-            mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Close mobile menu when a link is clicked
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileMenuButton.setAttribute('aria-expanded', 'false');
-            });
-        });
-    </script>
 </body>
 </html>

@@ -10,7 +10,7 @@
     <link rel="icon" href="/images/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="/images/logo.png">
 <link rel="stylesheet" href="/styles/fonts.css">
-        <link rel="stylesheet" href="/styles/site-shell.css?v=20261006-ratification">
+        <link rel="stylesheet" href="/styles/site-shell.css?v=20261212-navigation">
 <style>
         :root {
             --brand-purple-dark: #4C1D95;
@@ -147,7 +147,8 @@
         <noscript><style>
             @media (max-width: 1023px) {
                 [data-site-shell-header] { position:static; }
-                [data-site-shell-header] #mobile-menu { display:block; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu { display:flex; flex-wrap:wrap; justify-content:center; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu a { padding:0.625rem 0.75rem; font-size:1rem; line-height:1.5; }
                 [data-site-shell-header] #mobile-menu-button { display:none; }
             }
         </style></noscript>
@@ -160,27 +161,22 @@
 
             const setOpen = (open) => {
                 menu.classList.toggle('hidden', !open);
-                menu.classList.remove('is-open');
                 button.setAttribute('aria-expanded', String(open));
                 button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             };
 
-            button.addEventListener('click', (event) => {
-                event.stopImmediatePropagation();
+            button.addEventListener('click', () => {
                 setOpen(button.getAttribute('aria-expanded') !== 'true');
-            }, { capture: true });
+            });
             menu.addEventListener('click', (event) => {
                 if (!event.target.closest('a')) return;
-                event.stopImmediatePropagation();
                 setOpen(false);
-            }, { capture: true });
+            });
             document.addEventListener('keydown', (event) => {
                 if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
-                event.stopImmediatePropagation();
                 setOpen(false);
                 button.focus();
-            }, { capture: true });
-            setOpen(false);
+            });
         })();
     </script>
 <!-- SITE SHELL: HEADER END -->
@@ -300,22 +296,5 @@
         </div>
     </footer>
 <!-- SITE SHELL: FOOTER END -->
-
-    <script>
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const navLinks = document.querySelectorAll('#mobile-menu a');
-        mobileMenuButton.addEventListener('click', () => {
-            const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
-            mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
-            mobileMenu.classList.toggle('hidden');
-        });
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileMenuButton.setAttribute('aria-expanded', 'false');
-            });
-        });
-    </script>
 </body>
 </html>

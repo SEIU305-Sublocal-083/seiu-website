@@ -20,17 +20,17 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Publish news due in Oregon local time
+      - name: Publish due news and close expired actions
         run: python3 scripts/publish_scheduled_news.py
 
       - name: Commit published content
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- ':(glob)**/*.html' news/news.json news/rss.xml events/rss.xml feed.xml sitemap.xml robots.txt styles/tailwind.css
+          git add -A -- ':(glob)**/*.html' news/news.json events/events.json data/current-action.json news/rss.xml events/rss.xml feed.xml sitemap.xml robots.txt styles/tailwind.css
           if git diff --cached --quiet; then
-            echo "No scheduled news was due."
+            echo "No scheduled changes were due."
             exit 0
           fi
-          git commit -m "chore: publish scheduled news"
+          git commit -m "chore: apply scheduled news and action changes"
           git push

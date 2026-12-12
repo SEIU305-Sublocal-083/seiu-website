@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What our new contract means: key dates and next steps | Local 083</title><meta name="description" content="A guide to the ratified Higher Ed contract: pay dates, the 2028 reopener, protected benefits and the negotiations still ahead.">
 <link rel="canonical" href="https://www.local083.org/news/2026-10-16-what-our-new-contract-means.html"><link rel="icon" href="/images/logo.png">
-<link rel="stylesheet" href="/styles/tailwind.css"><link rel="stylesheet" href="/styles/fonts.css"><link rel="stylesheet" href="/styles/site-shell.css?v=20261006-ratification">
+<link rel="stylesheet" href="/styles/tailwind.css"><link rel="stylesheet" href="/styles/fonts.css"><link rel="stylesheet" href="/styles/site-shell.css?v=20261212-navigation">
 <meta property="og:type" content="article"><meta property="og:site_name" content="SEIU Local 503 at Oregon State University"><meta property="og:url" content="https://www.local083.org/news/2026-10-16-what-our-new-contract-means.html"><meta property="og:title" content="What our new contract means: key dates and next steps"><meta property="og:description" content="A guide to the ratified Higher Ed contract: pay dates, the 2028 reopener, protected benefits and the negotiations still ahead."><meta property="og:image" content="https://www.local083.org/images/logo.png"><meta property="og:image:alt" content="SEIU Local 503 logo">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="What our new contract means: key dates and next steps"><meta name="twitter:description" content="A guide to the ratified Higher Ed contract: pay dates, the 2028 reopener, protected benefits and the negotiations still ahead."><meta name="twitter:image" content="https://www.local083.org/images/logo.png"><meta name="twitter:image:alt" content="SEIU Local 503 logo">
 <style>
@@ -196,7 +196,8 @@
         <noscript><style>
             @media (max-width: 1023px) {
                 [data-site-shell-header] { position:static; }
-                [data-site-shell-header] #mobile-menu { display:block; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu { display:flex; flex-wrap:wrap; justify-content:center; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu a { padding:0.625rem 0.75rem; font-size:1rem; line-height:1.5; }
                 [data-site-shell-header] #mobile-menu-button { display:none; }
             }
         </style></noscript>
@@ -209,27 +210,22 @@
 
             const setOpen = (open) => {
                 menu.classList.toggle('hidden', !open);
-                menu.classList.remove('is-open');
                 button.setAttribute('aria-expanded', String(open));
                 button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             };
 
-            button.addEventListener('click', (event) => {
-                event.stopImmediatePropagation();
+            button.addEventListener('click', () => {
                 setOpen(button.getAttribute('aria-expanded') !== 'true');
-            }, { capture: true });
+            });
             menu.addEventListener('click', (event) => {
                 if (!event.target.closest('a')) return;
-                event.stopImmediatePropagation();
                 setOpen(false);
-            }, { capture: true });
+            });
             document.addEventListener('keydown', (event) => {
                 if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
-                event.stopImmediatePropagation();
                 setOpen(false);
                 button.focus();
-            }, { capture: true });
-            setOpen(false);
+            });
         })();
     </script>
 <!-- SITE SHELL: HEADER END -->

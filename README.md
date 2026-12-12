@@ -38,7 +38,7 @@ To add a new event, you need to do three things:
 2.  **Create an iCalendar (`.ics`) file** in the `/events/ical` directory. This allows users to add the event to their calendar.
 3.  **Add an entry to `events/events.json`**.
 
-The build updates the event listings on `index.html` and `events.html`, their static fallbacks and structured data from `events.json`. Browser JavaScript can then enhance those committed fallbacks.
+The build writes the event listings and structured data on `index.html` and `events.html` from `events.json`. The calendar uses the copy embedded in the page. The homepage shows the next two events. With JavaScript enabled, the next card appears when a visible event ends. Supply an offset in `schema_end_date` for an exact cutoff, such as `2026-12-17T13:00:00-08:00`. Date-only events stay visible through the end of the Pacific day.
 
 #### 1. Event Naming Convention
 
@@ -88,6 +88,7 @@ To make an "Add to Calendar" link for your event, follow these steps:
 ```
 
 *   `asOf`: The date the committed calendar snapshot should consider current. Advance it when publishing calendar changes so the static homepage and events page surface the nearest relevant announced events. Keeping this value in the data file makes builds repeatable on every machine.
+*   The hourly publisher records the latest elapsed event deadline in `homepageAsOf` when it removes a card. This keeps the static homepage current for visitors without JavaScript and leaves the calendar snapshot and archive intact.
 *   `events`: The complete array of event records.
 *   `date`: The date of the event in `YYYY-MM-DD` format.
 *   `time`: The time of the event.
@@ -145,7 +146,9 @@ Each news item in `news.json` is an object with the following properties:
 *   `publishedAt`: The date the story was published in `YYYY-MM-DD` format.
 *   `createdAt`: The date the story was created in `YYYY-MM-DD` format.
 *   `updatedAt`: The date the story was last updated in `YYYY-MM-DD` format.
-*   `featured`: Set to `true` to highlight the news story.
+*   `featured` selects a lead story. The homepage shows the most recent featured story and the two newest other stories. The newsroom and homepage both use the published records written during the build.
+
+For responsive news images, place proportional WebP variants such as `photo-480w.webp` and `photo-960w.webp` next to the original. Use `photo-192.webp` for a small thumbnail. The build checks the widths and generates the image markup. See `scripts/responsive_images.py` for an example.
 
 ### Rebuild generated files
 
@@ -230,7 +233,9 @@ This site publishes RSS feeds for news and events:
 
 RSS is part of `python3 scripts/build_site.py`. Commit feed changes alongside the JSON that produced them. The site-quality workflow verifies that those generated files are current instead of creating a second bot-authored commit.
 
-Scheduled news is the one automated publishing exception: `.github/workflows/publish-scheduled-news.yml` promotes due stories to `published`, removes `noindex`, runs the same full site build and quality check, and commits all resulting files together.
+The hourly workflow in `.github/workflows/publish-scheduled-news.yml` publishes approved scheduled stories and closes promotions with explicit deadlines. It keeps historical pages available, rebuilds the site, runs the quality check and commits the resulting files together. See [the drafting workflow](DRAFTING_WORKFLOW.md) for enrollment and preview instructions.
+
+Ordinary homepage announcements need no campaign requests. Set `liveUpdates` to `true` on a time-sensitive campaign in `data/current-action.json` to check for updates every minute while the page is visible. A confirmed strike clock enables the same checks automatically. For a fixed closing time, use `visibility.until` and the approved fallback. An open homepage can then switch at the deadline even when offline.
 
 ## Removed pages
 

@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="/images/logo.png">
     <link rel="stylesheet" href="/styles/tailwind.css">
 <link rel="stylesheet" href="/styles/fonts.css">
-        <link rel="stylesheet" href="/styles/site-shell.css?v=20261006-ratification">
+        <link rel="stylesheet" href="/styles/site-shell.css?v=20261212-navigation">
 <style>
         :root { --brand-purple-dark:#4c1d95; --brand-purple:#7c3aed; --brand-purple-light:#ede9fe; --brand-dark:#111827; --brand-light:#f8fafc; --text-primary:#1f2937; --text-secondary:#4b5563; --border-color:#d1d5db; }
         body { background:var(--brand-light); color:var(--text-primary); font-family:'Inter',sans-serif; }
@@ -77,7 +77,8 @@
         <noscript><style>
             @media (max-width: 1023px) {
                 [data-site-shell-header] { position:static; }
-                [data-site-shell-header] #mobile-menu { display:block; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu { display:flex; flex-wrap:wrap; justify-content:center; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu a { padding:0.625rem 0.75rem; font-size:1rem; line-height:1.5; }
                 [data-site-shell-header] #mobile-menu-button { display:none; }
             }
         </style></noscript>
@@ -90,27 +91,22 @@
 
             const setOpen = (open) => {
                 menu.classList.toggle('hidden', !open);
-                menu.classList.remove('is-open');
                 button.setAttribute('aria-expanded', String(open));
                 button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             };
 
-            button.addEventListener('click', (event) => {
-                event.stopImmediatePropagation();
+            button.addEventListener('click', () => {
                 setOpen(button.getAttribute('aria-expanded') !== 'true');
-            }, { capture: true });
+            });
             menu.addEventListener('click', (event) => {
                 if (!event.target.closest('a')) return;
-                event.stopImmediatePropagation();
                 setOpen(false);
-            }, { capture: true });
+            });
             document.addEventListener('keydown', (event) => {
                 if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
-                event.stopImmediatePropagation();
                 setOpen(false);
                 button.focus();
-            }, { capture: true });
-            setOpen(false);
+            });
         })();
     </script>
 <!-- SITE SHELL: HEADER END -->
@@ -214,26 +210,6 @@
     </footer>
 <!-- SITE SHELL: FOOTER END -->
     <script>
-        const menuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        menuButton.addEventListener('click', () => {
-            const open = menuButton.getAttribute('aria-expanded') === 'true';
-            menuButton.setAttribute('aria-expanded', String(!open));
-            menuButton.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
-            mobileMenu.classList.toggle('hidden', open);
-        });
-        document.querySelectorAll('#mobile-menu a').forEach((link) => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                menuButton.setAttribute('aria-expanded', 'false');
-                menuButton.setAttribute('aria-label', 'Open menu');
-            });
-        });
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-                menuButton.setAttribute('aria-expanded', 'false'); mobileMenu.classList.add('hidden'); menuButton.setAttribute('aria-label', 'Open menu'); menuButton.focus();
-            }
-        });
         function updatePrivacyStatus() {
             const status = document.getElementById('privacy-status');
             const dnt = ['1', 'yes'].includes(String(navigator.doNotTrack || window.doNotTrack || '').toLowerCase());

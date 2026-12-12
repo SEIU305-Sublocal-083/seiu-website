@@ -8,7 +8,7 @@
     <title>December 17 OSU Membership Meeting | Local 083</title>
     <link rel="stylesheet" href="/styles/tailwind.css">
     <link rel="stylesheet" href="/styles/fonts.css">
-    <link rel="stylesheet" href="/styles/site-shell.css?v=20261006-ratification">
+    <link rel="stylesheet" href="/styles/site-shell.css?v=20261212-navigation">
     <link rel="icon" href="/images/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="/images/logo.png">
     <link rel="canonical" href="https://www.local083.org/events/2026-12-17-OSU-Membership-Meeting.html">
@@ -58,6 +58,7 @@
 
     <script src="/js/analytics.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.local083.org#organization", "name": "SEIU Local 503 at Oregon State University", "url": "https://www.local083.org"}, {"@type": "WebSite", "@id": "https://www.local083.org#website", "name": "Local 083", "url": "https://www.local083.org"}, {"@type": "WebPage", "@id": "https://www.local083.org/events/2026-12-17-OSU-Membership-Meeting.html#webpage", "url": "https://www.local083.org/events/2026-12-17-OSU-Membership-Meeting.html", "name": "OSU Membership Meeting", "isPartOf": {"@id": "https://www.local083.org#website"}}]}</script>
+    <script defer src="/js/expire-promotions.js"></script>
 </head>
 <body class="bg-brand-light" data-site-shell-added>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-brand-purple-dark focus:px-4 focus:py-2 focus:rounded focus:shadow-lg">Skip to content</a>
@@ -95,7 +96,8 @@
         <noscript><style>
             @media (max-width: 1023px) {
                 [data-site-shell-header] { position:static; }
-                [data-site-shell-header] #mobile-menu { display:block; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu { display:flex; flex-wrap:wrap; justify-content:center; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu a { padding:0.625rem 0.75rem; font-size:1rem; line-height:1.5; }
                 [data-site-shell-header] #mobile-menu-button { display:none; }
             }
         </style></noscript>
@@ -108,27 +110,22 @@
 
             const setOpen = (open) => {
                 menu.classList.toggle('hidden', !open);
-                menu.classList.remove('is-open');
                 button.setAttribute('aria-expanded', String(open));
                 button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             };
 
-            button.addEventListener('click', (event) => {
-                event.stopImmediatePropagation();
+            button.addEventListener('click', () => {
                 setOpen(button.getAttribute('aria-expanded') !== 'true');
-            }, { capture: true });
+            });
             menu.addEventListener('click', (event) => {
                 if (!event.target.closest('a')) return;
-                event.stopImmediatePropagation();
                 setOpen(false);
-            }, { capture: true });
+            });
             document.addEventListener('keydown', (event) => {
                 if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
-                event.stopImmediatePropagation();
                 setOpen(false);
                 button.focus();
-            }, { capture: true });
-            setOpen(false);
+            });
         })();
     </script>
 <!-- SITE SHELL: HEADER END -->
@@ -172,14 +169,17 @@
                         </div>
                     </div>
                     <div class="mt-8">
-                        <a href="https://seiu503-org.zoom.us/j/88913984360?pwd=eQGLGnSixISgohaalQFLDUhboUkUcR.1" class="w-full inline-flex items-center justify-center gap-2 rounded-lg px-6 py-4 text-lg font-bold text-white shadow-md hover:shadow-lg transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-purple" style="background-color: var(--brand-purple);">
-                           Join on Zoom
-                           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 opacity-90" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                <path d="M12.293 4.293a1 1 0 011.414 0L18 8.586a1 1 0 010 1.414L13.707 14.293a1 1 0 01-1.414-1.414L14.586 10H4a1 1 0 110-2h10.586l-2.293-2.293a1 1 0 010-1.414z"></path>
-                           </svg>
-                        </a>
-                        <p class="mt-4 text-sm text-text-secondary text-center">Meeting ID: <strong>889 1398 4360</strong><br>The Zoom link includes the passcode.</p>
-                        <a href="/events/ical/2026-12-17-OSU-Membership-Meeting.ics" download class="mt-4 w-full inline-flex items-center justify-center rounded-lg border-2 border-brand-purple bg-white px-6 py-3 font-bold text-brand-purple transition hover:bg-brand-purple hover:text-white">Add to Calendar</a>
+                        <div data-expires-at="2026-12-17T13:00:00-08:00">
+                            <a href="https://seiu503-org.zoom.us/j/88913984360?pwd=eQGLGnSixISgohaalQFLDUhboUkUcR.1" class="w-full inline-flex items-center justify-center gap-2 rounded-lg px-6 py-4 text-lg font-bold text-white shadow-md hover:shadow-lg transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-purple" style="background-color: var(--brand-purple);">
+                               Join on Zoom
+                               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 opacity-90" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path d="M12.293 4.293a1 1 0 011.414 0L18 8.586a1 1 0 010 1.414L13.707 14.293a1 1 0 01-1.414-1.414L14.586 10H4a1 1 0 110-2h10.586l-2.293-2.293a1 1 0 010-1.414z"></path>
+                               </svg>
+                            </a>
+                            <p class="mt-4 text-sm text-text-secondary text-center">Meeting ID: <strong>889 1398 4360</strong><br>The Zoom link includes the passcode.</p>
+                            <a href="/events/ical/2026-12-17-OSU-Membership-Meeting.ics" download class="mt-4 w-full inline-flex items-center justify-center rounded-lg border-2 border-brand-purple bg-white px-6 py-3 font-bold text-brand-purple transition hover:bg-brand-purple hover:text-white">Add to Calendar</a>
+                            <template data-after-expiry><p>This meeting has ended. Check the events calendar for upcoming meetings.</p></template>
+                        </div>
                         <a href="/events.html" class="mt-4 block text-center font-bold text-brand-purple underline">Back to Events</a>
                     </div>
                     <div class="mt-8 border-t border-border-color pt-6"><a href="https://www.google.com/maps/search/?api=1&amp;query=Memorial+Union+Oregon+State+University" class="font-bold text-brand-purple underline">Directions to Memorial Union</a></div>

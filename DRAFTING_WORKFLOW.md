@@ -69,7 +69,29 @@ Then confirm:
    - `feed.xml`
 5. If public page paths changed, also commit `sitemap.xml` and `robots.txt`. If the shared shell or Tailwind classes changed, commit the synchronized HTML pages and `styles/tailwind.css`.
 
-GitHub Actions reruns the build and fails if these committed artifacts are stale. It does not repair drift or create a follow-up commit. Scheduled news publishing is the exception: its workflow promotes due stories, runs the same full build and checks, and commits the source/status change with all generated outputs.
+GitHub Actions reruns the build and fails if these committed artifacts are stale. It does not repair drift or create a follow-up commit. The hourly publishing workflow promotes approved scheduled stories and closes dated actions. It runs the full build and quality check before committing any changes with their generated outputs.
+
+### Closing an action automatically
+
+Confirm the deadline and the closed message during editorial review. Use the exact time with seconds and an explicit UTC offset. Oregon uses `-07:00` during daylight time and `-08:00` during standard time.
+
+For a survey, nomination, meeting or announcement on a hand-edited page, add the script once in the head. Wrap only the active controls in the following block. Keep the wrapper and template tags as shown, with no nested `div` in the active content.
+
+```html
+<script defer src="/js/expire-promotions.js"></script>
+
+<div data-expires-at="2026-12-17T13:00:00-08:00">
+    <a href="/events/ical/2026-12-17-OSU-Membership-Meeting.ics">Add to Calendar</a>
+    <template data-after-expiry><p>This meeting has ended.</p></template>
+</div>
+```
+
+The browser switches to the closed message at the deadline, including on an open tab. The next successful hourly run permanently replaces the block in static HTML. The page, its URL and the surrounding archive content stay available. Use source data for generated content.
+
+- For a time-limited news promotion, add `"promotion": {"expiresAt": "2026-12-17T13:00:00-08:00", "description": "This meeting has ended."}` to the record in `news/news.json`. The next run clears `featured`, applies the optional approved `title` and `description` to the listing, and removes the promotion. The story stays published. Keep article metadata evergreen.
+- For a campaign, set its existing `visibility.until` in `data/current-action.json` to the last active instant. Set `fallback` to a copy of a permanent action in `actions` without a visibility window. The next run after the deadline switches expired slots and the default to that action. It retains the previous campaign record.
+
+Preview a cutoff without writing files with `python3 scripts/publish_scheduled_news.py --dry-run --now 2026-12-17T13:00:00-08:00`. Test both sides of the deadline.
 
 ## Phase 6: Final Verification Checklist
 1. Metadata complete:

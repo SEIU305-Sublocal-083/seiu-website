@@ -1,5 +1,9 @@
 (function () {
-    const DATA_URL = '/data/current-action.json?v=20260928-victory-lunch';
+    const DATA_URL = '/data/current-action.json';
+    const mode = document.currentScript?.dataset.campaign;
+    const home = document.querySelector('[data-current-action-home]');
+    const page = document.querySelector('[data-current-action-page]');
+    if (!(home && mode) && !page && !document.querySelector('[data-email-action]')) return;
 
     const safeText = (value) => String(value || '');
 
@@ -31,13 +35,11 @@
         return true;
     };
 
-    const getAction = (payload, slotName) => {
+    const getAction = (payload, slotName, requestedSlug) => {
         const slug = payload?.slots?.[slotName] || payload?.defaultAction;
-        const action = slug && payload?.actions ? payload.actions[slug] : null;
-        if (action && isVisible(action)) return action;
-
-        const visibleAction = Object.values(payload?.actions || {}).find(item => isVisible(item));
-        return visibleAction || payload?.fallback || null;
+        const actions = payload?.actions || {};
+        const requested = requestedSlug && Object.hasOwn(actions, requestedSlug) && actions[requestedSlug];
+        return [requested, actions[slug], payload?.fallback].find(action => action && isVisible(action));
     };
 
     const setText = (selector, value) => {
@@ -49,7 +51,11 @@
         const element = document.querySelector(selector);
         const src = safeImageSrc(image?.src);
         if (!element || !src) return;
-        element.setAttribute('src', src);
+        if (element.getAttribute('src') !== src) {
+            element.removeAttribute('srcset');
+            element.removeAttribute('sizes');
+            element.setAttribute('src', src);
+        }
         if (image.alt) element.setAttribute('alt', image.alt);
         if (Number.isInteger(image.width) && image.width > 0) element.setAttribute('width', String(image.width));
         if (Number.isInteger(image.height) && image.height > 0) element.setAttribute('height', String(image.height));
@@ -166,7 +172,6 @@
     };
 
     const renderHomepage = (action) => {
-        if (!document.querySelector('[data-current-action-home]')) return;
         setText('[data-action-eyebrow]', action.eyebrow);
         setText('[data-action-headline]', action.headline);
         setText('[data-action-summary]', action.summary);
@@ -184,7 +189,6 @@
     };
 
     const renderActionPage = (action) => {
-        if (!document.querySelector('[data-current-action-page]')) return;
         setText('[data-action-page-eyebrow]', action.eyebrow);
         setText('[data-action-page-headline]', action.actionPage?.headline || action.headline);
         setText('[data-action-page-body]', action.actionPage?.body || action.summary);
@@ -205,34 +209,67 @@
         }
     };
 
-    const chooseActionForPage = (payload) => {
-        const requestedSlug = slugFromQuery();
-        if (requestedSlug && payload?.actions?.[requestedSlug]) return payload.actions[requestedSlug];
-        return getAction(payload, 'actionPageDefault');
+    // Generated, dated heroes carry their approved replacement locally. This
+    // lets an already-open page switch even when the network is unavailable.
+    const expiry = document.getElementById('homepage-action-expiry');
+    let payload = expiry ? JSON.parse(expiry.textContent) : null;
+    let live = mode === 'live';
+    let expires = payload ? Date.parse(payload.until) + 1 : Infinity;
+    let lastCheck = null;
+    let loading = false;
+    let timer;
+
+    const apply = () => {
+        const action = home ? getAction(payload, 'homepageHero')
+            : page && getAction(payload, 'actionPageDefault', slugFromQuery());
+        live = false;
+        expires = Infinity;
+        if (action) {
+            if (home) renderHomepage(action);
+            if (page) renderActionPage(action);
+            live = action.strikeClock ? action.strikeClock.status === 'confirmed' : action.liveUpdates === true;
+            // The existing visibility rule includes the exact 'until' instant.
+            const end = Date.parse(action.visibility?.until);
+            if (Number.isFinite(end)) expires = end + 1;
+        }
+        configureEmailActions(payload);
     };
 
-    let newestLoad = 0;
-    const load = async () => {
-        const request = ++newestLoad;
-        try {
-            const response = await fetch(DATA_URL, { cache: 'no-store' });
-            if (!response.ok) throw new Error('Current action payload unavailable');
-            const payload = await response.json();
-            if (request !== newestLoad) return;
-            renderHomepage(getAction(payload, 'homepageHero'));
-            renderActionPage(chooseActionForPage(payload));
-            configureEmailActions(payload);
-        } catch (error) {
-            if (window.location.search.includes('action_debug=1')) {
-                console.warn('[current-action]', error);
-            }
+    const schedule = () => {
+        clearTimeout(timer);
+        if (document.hidden) return;
+        const next = Math.min(expires, live && !loading ? lastCheck + 60000 : Infinity);
+        if (Number.isFinite(next)) {
+            timer = setTimeout(check, Math.min(next - Date.now(), 2147483647));
         }
     };
 
-    document.addEventListener('DOMContentLoaded', load);
-    if (document.querySelector('[data-current-action-home]')) {
-        // Pick up an editorial strike-status change on pages left open overnight.
-        setInterval(() => { if (!document.hidden) load(); }, 60000);
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
-    }
+    // A dated campaign needs only its deadline. Live pages also check for an
+    // editorial update once per visible minute, including after a long absence.
+    const check = async () => {
+        if (Date.now() >= expires) apply();
+        const due = lastCheck === null ? !payload || live : live && Date.now() >= lastCheck + 60000;
+        if (due && !document.hidden && !loading) {
+            loading = true;
+            schedule(); // The local deadline still applies while a request is pending.
+            try {
+                const response = await fetch(DATA_URL, { cache: 'no-store' });
+                if (!response.ok) throw new Error('Current action payload unavailable');
+                payload = await response.json();
+                apply();
+            } catch (error) {
+                if (window.location.search.includes('action_debug=1')) {
+                    console.warn('[current-action]', error);
+                }
+            } finally {
+                lastCheck = Date.now();
+                loading = false;
+            }
+        }
+        schedule();
+    };
+
+    document.addEventListener('DOMContentLoaded', check);
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('pageshow', event => { if (event.persisted) check(); });
 })();

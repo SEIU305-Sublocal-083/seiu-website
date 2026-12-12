@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -69,6 +70,22 @@ class StaticContentTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 static.render_date_archive([{**stories[-1], "url": invalid}], "publishedAt")
 
+    def test_home_events_use_exact_ends_and_local_midnight_for_date_only_entries(self):
+        events = [
+            {"title": "Workshop", "url": "/events/meeting.html", "date": date}
+            for date in ("2026-03-07", "2026-03-08", "2026-03-09")
+        ]
+        events[2]["schema_end_date"] = "2026-03-09T12:15:00-07:00"
+        rendered = static.render_home_events(events)
+        self.assertIn('data-event-end="2026-03-08T00:00:00-08:00">', rendered)
+        self.assertIn('data-event-end="2026-03-09T00:00:00-07:00">', rendered)
+        self.assertIn('data-event-end="2026-03-09T12:15:00-07:00" hidden>', rendered)
+        self.assertIn('data-events-empty hidden', rendered)
+        self.assertNotIn('data-events-empty hidden', static.render_home_events([]))
+        events[2]["schema_end_date"] = "2026-03-09T12:15:00"
+        with self.assertRaisesRegex(ValueError, "time zone"):
+            static.render_home_events(events)
+
     def test_element_replacement_handles_nested_same_name_tags(self):
         source = '<div id="target"><div>old</div></div><div>after</div>'
         self.assertEqual(
@@ -95,6 +112,12 @@ class StaticContentTests(unittest.TestCase):
                     "alt": "Card", "tags": ["Events", "Update"], "author": {"name": "Local 083"}, "publishedAt": "2026-07-11", "featured": False,
                 },
             ]
+            # The newer of two featured stories leads even when two other
+            # stories were published more recently. Scheduled stories stay out.
+            news.extend([
+                {**news[1], "title": "Older lead", "url": "/news/older.html", "featured": True, "publishedAt": "2026-07-09"},
+                {**news[1], "title": "Current lead", "url": "/news/lead.html", "featured": True, "publishedAt": "2026-07-10"},
+            ])
             events = [
                 {"date": "2026-06-01", "time": "Noon", "title": "Older", "description": "Older event", "type": "Meeting", "url": "/events/older.html", "location_detail": "Online"},
                 {"date": "2026-07-20", "time": "Evening", "title": "CAT Meeting", "description": "Organize", "type": "CAT Meeting", "url": "/events/cat.html", "location_detail": "Online"},
@@ -109,7 +132,7 @@ class StaticContentTests(unittest.TestCase):
                 + '<article id="lead-story">old</article><div id="latest-list">old</div>'
                 + '<span id="latest-count">old</span><p id="results-status">old</p><div id="stories-grid">old</div>'
                 + '<div id="news-by-date"></div>'
-                + '<script>const fallbackNews = [{"old": true}];</script>',
+                + '<script>const fallbackNews = [{"old": true}];\nconst newsImages = {};\n</script>',
                 encoding="utf-8",
             )
             (root / "events.html").write_text(
@@ -131,6 +154,14 @@ class StaticContentTests(unittest.TestCase):
             second = {name: (root / name).read_text(encoding="utf-8") for name in first}
 
             self.assertEqual(first, second)
+            home = first["index.html"]
+            expected = ["/news/lead.html", "/news/published.html", "/news/meeting.html"]
+            self.assertNotIn("Tomorrow", home)
+            self.assertEqual(re.findall(r'<a href="([^"]+)" class="block news-card-media ', home), expected)
+            metadata = json.loads(home.split(">", 1)[1].split("</script>", 1)[0])["@graph"]
+            listing = next(entry for entry in metadata if entry.get("@id") == f"{static.BASE_URL}/#home-news-list")
+            self.assertEqual(listing["numberOfItems"], len(expected))
+            self.assertEqual([story["url"] for story in listing["itemListElement"]], [static.BASE_URL + path for path in expected])
             self.assertIn("Published story", first["news.html"])
             self.assertNotIn("Tomorrow", first["news.html"])
             self.assertIn('href="/news/published.html"', first["news.html"].split('id="news-by-date">')[1])

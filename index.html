@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="/images/logo.png">
     <link rel="stylesheet" href="/styles/tailwind.css">
 <link rel="stylesheet" href="/styles/fonts.css">
-        <link rel="stylesheet" href="/styles/site-shell.css?v=20261006-ratification">
+        <link rel="stylesheet" href="/styles/site-shell.css?v=20261212-navigation">
 <style>
         /*
          * V9 Style Revision:
@@ -376,6 +376,10 @@
             text-transform: uppercase;
         }
 
+        #upcoming-events-container [hidden] {
+            display: none;
+        }
+
         .event-card,
         .news-card {
             transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
@@ -567,14 +571,14 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "url": "https://www.local083.org/news/2026-11-24-oregon-hb-4124-survey.html",
-          "name": "Oregon’s HB 4124 public higher education survey"
+          "url": "https://www.local083.org/news/2026-11-02-we-won-three-percent.html",
+          "name": "We won a 3% raise. Here’s when you’ll see it."
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "url": "https://www.local083.org/news/2026-11-02-we-won-three-percent.html",
-          "name": "We won a 3% raise. Here’s when you’ll see it."
+          "url": "https://www.local083.org/news/2026-11-24-oregon-hb-4124-survey.html",
+          "name": "Oregon’s HB 4124 public higher education survey"
         },
         {
           "@type": "ListItem",
@@ -603,10 +607,8 @@
     </script>
     <!-- SEO META END -->
     <script src="/js/analytics.js" defer></script>
-    <script src="/js/current-action.js?v=20261016-ratified" defer></script>
 <link rel="stylesheet" href="/styles/strike-guide-links.css">    <meta property="og:image:type" content="image/webp">
 <link rel="stylesheet" href="/styles/homepage-strike.css?v=20260928-victory-confetti">
-<script src="/js/homepage-strike.js?v=20260928-strike-clock" defer></script>
 
 <link rel="stylesheet" href="/styles/ratification.css?v=20261006-delegate-right"><script src="/js/homepage-celebration.js?v=20261016-ratified" defer></script>
 </head>
@@ -645,7 +647,8 @@
         <noscript><style>
             @media (max-width: 1023px) {
                 [data-site-shell-header] { position:static; }
-                [data-site-shell-header] #mobile-menu { display:block; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu { display:flex; flex-wrap:wrap; justify-content:center; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu a { padding:0.625rem 0.75rem; font-size:1rem; line-height:1.5; }
                 [data-site-shell-header] #mobile-menu-button { display:none; }
             }
         </style></noscript>
@@ -658,27 +661,22 @@
 
             const setOpen = (open) => {
                 menu.classList.toggle('hidden', !open);
-                menu.classList.remove('is-open');
                 button.setAttribute('aria-expanded', String(open));
                 button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             };
 
-            button.addEventListener('click', (event) => {
-                event.stopImmediatePropagation();
+            button.addEventListener('click', () => {
                 setOpen(button.getAttribute('aria-expanded') !== 'true');
-            }, { capture: true });
+            });
             menu.addEventListener('click', (event) => {
                 if (!event.target.closest('a')) return;
-                event.stopImmediatePropagation();
                 setOpen(false);
-            }, { capture: true });
+            });
             document.addEventListener('keydown', (event) => {
                 if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
-                event.stopImmediatePropagation();
                 setOpen(false);
                 button.focus();
-            }, { capture: true });
-            setOpen(false);
+            });
         })();
     </script>
 <!-- SITE SHELL: HEADER END -->
@@ -686,7 +684,7 @@
     <main id="main-content">
 
     <section class="action-hero home-strike" id="homepage-action" data-current-action-home>
-<img class="home-strike-backdrop" src="/images/78573217-cbca-431e-af2e-c9c2a5ff4e27-damien-speaks.webp" alt="" aria-hidden="true" width="2560" height="1707" decoding="async" fetchpriority="high" data-action-image>
+<img class="home-strike-backdrop" src="/images/78573217-cbca-431e-af2e-c9c2a5ff4e27-damien-speaks.webp" srcset="/images/78573217-cbca-431e-af2e-c9c2a5ff4e27-damien-speaks-960w.webp 960w, /images/78573217-cbca-431e-af2e-c9c2a5ff4e27-damien-speaks-1440w.webp 1440w, /images/78573217-cbca-431e-af2e-c9c2a5ff4e27-damien-speaks-1920w.webp 1920w, /images/78573217-cbca-431e-af2e-c9c2a5ff4e27-damien-speaks.webp 2560w" sizes="100vw" alt="" aria-hidden="true" width="2560" height="1707" decoding="async" fetchpriority="high" data-action-image>
         <div class="container mx-auto px-6 home-strike-inner">
           <div class="home-strike-grid">
            <div class="home-strike-copy">
@@ -747,12 +745,20 @@
                 <a href="/events.html" class="font-bold text-brand-purple hover:underline">View full calendar →</a>
             </div>
             <div id="upcoming-events-container" class="grid md:grid-cols-2 gap-6 lg:max-w-5xl">
-                <article class="event-card bg-white rounded-2xl border-2 border-brand-purple shadow-xl overflow-hidden flex flex-col">
+                <article class="event-card bg-white rounded-2xl border-2 border-brand-purple shadow-xl overflow-hidden flex flex-col" data-event-end="2026-12-17T13:00:00-08:00">
                     <div class="p-6 md:p-7 flex-grow"><div class="flex items-start justify-between gap-4 mb-6"><div class="event-date" aria-label="Thursday, December 17, 2026"><span class="event-date-month">Dec</span><span class="event-date-day">17</span></div><div class="text-right"><div class="bg-brand-purple text-white inline-flex font-bold rounded-full px-3 py-1 text-xs uppercase tracking-wide">Membership Meeting</div><div class="mt-3 text-sm font-semibold text-text-secondary"><span aria-hidden="true">●</span> Noon–1 p.m. Pacific</div></div></div>
                         <h3 class="font-bold text-2xl md:text-3xl mb-3">OSU Membership Meeting</h3><p class="text-text-secondary leading-relaxed">Join our SEIU Local 083 membership meeting on Thursday, December 17, noon–1 p.m. Pacific, in Memorial Union room 211 or on Zoom.</p><p class="mt-3 text-sm text-text-secondary"><strong>Where:</strong> Memorial Union room 211, or Zoom</p>
                     </div>
-                    <div class="bg-brand-purple-light border-t border-border-color p-4 flex items-center justify-between gap-3"><span class="text-sm font-bold text-text-primary">Thu, Dec 17, 2026</span><a href="/events/2026-12-17-OSU-Membership-Meeting.html" class="font-bold text-brand-purple hover:underline" aria-label="View OSU Membership Meeting details">View event details →</a></div>
+                    <div class="bg-brand-purple-light border-t border-border-color p-4 flex items-center justify-between gap-3"><span class="text-sm font-bold text-text-primary">Thu, Dec 17, 2026</span><a href="/events/2026-12-17-OSU-Membership-Meeting.html" class="font-bold text-brand-purple hover:underline" aria-label="View OSU Membership Meeting details" data-ph-event="event_details_click" data-ph-label="OSU Membership Meeting" data-ph-metadata="{&quot;section&quot;: &quot;home_upcoming&quot;, &quot;event_id&quot;: &quot;2026-12-17-osu-membership-meeting&quot;}">View event details →</a></div>
                 </article>
+                <div data-events-empty hidden class="col-span-full flex flex-col items-center justify-center py-12 px-6 bg-white rounded-xl border border-border-color border-dashed">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <h3 class="text-xl font-bold text-brand-purple-dark mb-2">No upcoming events</h3>
+                    <p class="text-text-secondary mb-6 text-center max-w-md">No upcoming events are currently announced. Browse past events or check back for new dates.</p>
+                    <a href="/events.html#past-events" class="btn btn-outline">View past events</a>
+                </div>
 </div>
         </section>
 
@@ -766,22 +772,22 @@
             </div>
             <div id="news-grid-container" class="grid lg:grid-cols-[1.18fr_0.82fr] gap-6">
                 <article class="news-card bg-white rounded-2xl border border-border-color overflow-hidden group">
-                    <a href="/news/2026-11-02-we-won-three-percent.html" class="block news-card-media aspect-[16/9]" aria-label="Read We won a 3% raise. Here’s when you’ll see it."><img src="/images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business.webp" alt="Austin Hall’s red brick facade and tall windows in warm sunlight, with the building’s name above the entrance." loading="lazy" decoding="async" width="1200" height="675"></a>
+                    <a href="/news/2026-11-02-we-won-three-percent.html" class="block news-card-media aspect-[16/9]" aria-label="Read We won a 3% raise. Here’s when you’ll see it."><img src="/images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-960w.webp" srcset="/images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-480w.webp 480w, /images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-768w.webp 768w, /images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-960w.webp 960w, /images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-1200w.webp 1200w" sizes="auto, (max-width: 639px) calc(100vw - 3rem), (max-width: 767px) 590px, (max-width: 1023px) 718px, (max-width: 1279px) 560px, (max-width: 1535px) 711px, 862px" width="1368" height="912" alt="Austin Hall’s red brick facade and tall windows in warm sunlight, with the building’s name above the entrance." loading="lazy" decoding="async"></a>
                     <div class="p-6 md:p-8">
                         <div class="flex items-center gap-3 text-sm mb-4"><span class="bg-brand-purple-light text-brand-purple-dark font-bold rounded-full px-3 py-1">Bargaining</span><span class="text-text-secondary">November 2, 2026</span></div>
                         <h3 class="font-bold text-3xl md:text-4xl leading-tight mb-4">We won a 3% raise. Here’s when you’ll see it.</h3>
                         <p class="text-text-secondary leading-relaxed">Our new contract raises base pay effective Nov. 1. Here’s how your pay period affects your November paycheck.</p>
-                        <a href="/news/2026-11-02-we-won-three-percent.html" class="text-brand-purple font-bold mt-5 inline-block group-hover:underline">Read the story →</a>
+                        <a href="/news/2026-11-02-we-won-three-percent.html" class="text-brand-purple font-bold mt-5 inline-block group-hover:underline" aria-label="Read We won a 3% raise. Here’s when you’ll see it.">Read the story →</a>
                     </div>
                 </article>
                 <div class="space-y-6">
                     <article class="news-card bg-white rounded-2xl border border-border-color overflow-hidden group">
-                        <a href="/news/2026-11-24-oregon-hb-4124-survey.html" class="block news-card-media aspect-[16/7]" aria-label="Read Oregon’s HB 4124 public higher education survey"><img src="/images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union.webp" alt="The front entrance of Oregon State University’s Memorial Union." loading="lazy" decoding="async" width="1200" height="675"></a>
-                        <div class="p-5 md:p-6"><div class="flex items-center gap-3 text-xs mb-3"><span class="font-bold uppercase tracking-wide text-brand-purple">Higher Education</span><span class="text-text-secondary">November 24, 2026</span></div><h3 class="font-bold text-xl md:text-2xl leading-tight mb-3">Oregon’s HB 4124 public higher education survey</h3><p class="text-text-secondary text-sm leading-relaxed">The Dec. 4, 2026 deadline for the HB 4124 survey has passed. Learn about Oregon’s study of public colleges and universities and follow HECC’s work.</p><a href="/news/2026-11-24-oregon-hb-4124-survey.html" class="text-brand-purple font-bold mt-4 inline-block group-hover:underline">Read the story →</a></div>
+                        <a href="/news/2026-11-24-oregon-hb-4124-survey.html" class="block news-card-media aspect-[16/7]" aria-label="Read Oregon’s HB 4124 public higher education survey"><img src="/images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-960w.webp" srcset="/images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-480w.webp 480w, /images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-768w.webp 768w, /images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-960w.webp 960w, /images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-1200w.webp 1200w" sizes="auto, (max-width: 639px) calc(100vw - 3rem), (max-width: 767px) 590px, (max-width: 1023px) 718px, (max-width: 1279px) 388px, (max-width: 1535px) 493px, 598px" width="1600" height="900" alt="The front entrance of Oregon State University’s Memorial Union." loading="lazy" decoding="async"></a>
+                        <div class="p-5 md:p-6"><div class="flex items-center gap-3 text-xs mb-3"><span class="font-bold uppercase tracking-wide text-brand-purple">Higher Education</span><span class="text-text-secondary">November 24, 2026</span></div><h3 class="font-bold text-xl md:text-2xl leading-tight mb-3">Oregon’s HB 4124 public higher education survey</h3><p class="text-text-secondary text-sm leading-relaxed">The Dec. 4, 2026 deadline for the HB 4124 survey has passed. Learn about Oregon’s study of public colleges and universities and follow HECC’s work.</p><a href="/news/2026-11-24-oregon-hb-4124-survey.html" class="text-brand-purple font-bold mt-4 inline-block group-hover:underline" aria-label="Read Oregon’s HB 4124 public higher education survey">Read the story →</a></div>
                     </article>
                     <article class="news-card bg-white rounded-2xl border border-border-color overflow-hidden group">
-                        <a href="/news/2026-10-16-higher-ed-contract-summary.html" class="block news-card-media aspect-[16/7]" aria-label="Read 2026 Higher Ed contract summary for OSU classified staff"><img src="/images/logo.png" alt="SEIU Local 503 logo" loading="lazy" decoding="async" width="1200" height="675"></a>
-                        <div class="p-5 md:p-6"><div class="flex items-center gap-3 text-xs mb-3"><span class="font-bold uppercase tracking-wide text-brand-purple">Bargaining</span><span class="text-text-secondary">October 16, 2026</span></div><h3 class="font-bold text-xl md:text-2xl leading-tight mb-3">2026 Higher Ed contract summary for OSU classified staff</h3><p class="text-text-secondary text-sm leading-relaxed">A Local 083 reference for Oregon State University staff, adapted from SEIU 503’s October 2 bargaining update.</p><a href="/news/2026-10-16-higher-ed-contract-summary.html" class="text-brand-purple font-bold mt-4 inline-block group-hover:underline">Read the story →</a></div>
+                        <a href="/news/2026-10-16-higher-ed-contract-summary.html" class="block news-card-media aspect-[16/7]" aria-label="Read 2026 Higher Ed contract summary for OSU classified staff"><img src="/images/logo.png" width="800" height="827" alt="SEIU Local 503 logo" loading="lazy" decoding="async"></a>
+                        <div class="p-5 md:p-6"><div class="flex items-center gap-3 text-xs mb-3"><span class="font-bold uppercase tracking-wide text-brand-purple">Bargaining</span><span class="text-text-secondary">October 16, 2026</span></div><h3 class="font-bold text-xl md:text-2xl leading-tight mb-3">2026 Higher Ed contract summary for OSU classified staff</h3><p class="text-text-secondary text-sm leading-relaxed">A Local 083 reference for Oregon State University staff, adapted from SEIU 503’s October 2 bargaining update.</p><a href="/news/2026-10-16-higher-ed-contract-summary.html" class="text-brand-purple font-bold mt-4 inline-block group-hover:underline" aria-label="Read 2026 Higher Ed contract summary for OSU classified staff">Read the story →</a></div>
                     </article>
                 </div>
 </div>
@@ -904,55 +910,12 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // --- Mobile Menu Toggle ---
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const navLinks = document.querySelectorAll('#mobile-menu a');
-
-            mobileMenuButton.addEventListener('click', () => {
-                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
-                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
-                mobileMenu.classList.toggle('hidden');
-            });
-
-            navLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                    mobileMenuButton.setAttribute('aria-expanded', 'false');
-                });
-            });
-
-            document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape' && mobileMenuButton.getAttribute('aria-expanded') === 'true') {
-                    mobileMenu.classList.add('hidden');
-                    mobileMenuButton.setAttribute('aria-expanded', 'false');
-                    mobileMenuButton.focus();
-                }
-            });
-
-            // --- Helpers ---
-            const escapeHTML = window.Sentinel && window.Sentinel.escapeHTML
-                ? window.Sentinel.escapeHTML
-                : (str) => String(str || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-
-            const sanitizeUrl = (url) => {
-                if (window.Sentinel && typeof window.Sentinel.sanitizeUrl === 'function') {
-                    return window.Sentinel.sanitizeUrl(url);
-                }
-                if (!url) return '#';
-                const str = String(url).trim();
-                const lower = str.toLowerCase();
-                if (lower.startsWith('javascript:') || lower.startsWith('data:')) return '#';
-                return str;
-            };
-
-            // --- Load Upcoming Events ---
             const safeCapture = (name, props = {}) => {
                 if (typeof window.phCapture === 'function') window.phCapture(name, props);
             };
 
             const observeReveals = () => {
-                const elements = document.querySelectorAll('[data-reveal]:not([data-reveal-observed])');
+                const elements = document.querySelectorAll('[data-reveal]');
                 if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                     elements.forEach(element => element.classList.add('is-visible'));
                     return;
@@ -966,212 +929,50 @@
                     });
                 }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
 
-                elements.forEach(element => {
-                    element.dataset.revealObserved = 'true';
-                    observer.observe(element);
-                });
+                elements.forEach(element => observer.observe(element));
             };
 
             document.documentElement.classList.add('reveal-ready');
             observeReveals();
 
-            const loadUpcomingEvents = async () => {
-                const eventsContainer = document.getElementById('upcoming-events-container');
-                try {
-                    const response = await fetch('/events/events.json?v=2026-07-16-membership');
-                    if (!response.ok) throw new Error('Network response was not ok');
-                    const eventsPayload = await response.json();
-                    const events = Array.isArray(eventsPayload) ? eventsPayload : eventsPayload.events;
-                    if (!Array.isArray(events)) throw new Error('Events data is not an array');
+            // Keep the generated cards in place. At each deadline, reveal the next
+            // announced event without downloading the full calendar or rebuilding HTML.
+            const eventsContainer = document.getElementById('upcoming-events-container');
+            const eventCards = [...eventsContainer.querySelectorAll('[data-event-end]')];
+            const visibleSlots = eventCards.filter(card => !card.hidden).length;
+            const emptyEvents = eventsContainer.querySelector('[data-events-empty]');
+            let nextEventTimer;
 
-                    const today = new Date();
-                    const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-
-                    const upcomingEvents = events
-                        .filter(event => event.date >= todayString)
-                        .sort((a, b) => {
-                            if (a.featured && !b.featured) return -1;
-                            if (!a.featured && b.featured) return 1;
-
-                            // ⚡ Bolt: Use fast string comparison instead of new Date() in sort loop (~25x faster)
-                            return a.date > b.date ? 1 : (a.date < b.date ? -1 : 0);
-                        })
-                        .slice(0, 3);
-
-                    // ⚡ Bolt: Format dates only for the sliced items to avoid expensive operations on hidden entries
-                    const monthShortFormatter = new Intl.DateTimeFormat('en-US', { month: 'short' });
-                    const dateShortFormatter = new Intl.DateTimeFormat('en-US', {
-                        weekday: 'short',
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric'
-                    });
-                    upcomingEvents.forEach(event => {
-                        event.parsedDate = new Date(event.date + 'T00:00:00');
-                        event.formattedDateShort = dateShortFormatter.format(event.parsedDate);
-                    });
-
-                    if (upcomingEvents.length > 0) {
-                        eventsContainer.innerHTML = upcomingEvents.map(event => {
-                            const isFeaturedAction = event.featured;
-                            const eventId = sanitizeUrl(event.url).split('/').pop().replace(/\.html$/, '').toLowerCase();
-                            const month = monthShortFormatter.format(event.parsedDate);
-                            const day = event.parsedDate.getDate();
-
-                            let timeHtml = '';
-                            if (event.time) {
-                                timeHtml = `
-                                <div class="text-sm font-semibold text-text-secondary">
-                                    <span aria-hidden="true">●</span> ${escapeHTML(event.time.split(' - ')[0])}
-                                </div>`;
-                            }
-
-                            const locationHtml = event.location_detail
-                                ? `<p class="mt-3 text-sm text-text-secondary"><strong>Where:</strong> ${escapeHTML(event.location_detail)}</p>`
-                                : '';
-
-                            return `
-                                <article class="event-card bg-white rounded-2xl ${isFeaturedAction ? 'border-2 border-brand-purple shadow-xl' : 'border border-border-color'} overflow-hidden flex flex-col" data-reveal>
-                                    <div class="p-6 md:p-7 flex-grow">
-                                        <div class="flex items-start justify-between gap-4 mb-6">
-                                            <div class="event-date" aria-label="${escapeHTML(event.formattedDateShort)}">
-                                                <span class="event-date-month">${escapeHTML(month)}</span>
-                                                <span class="event-date-day">${escapeHTML(day)}</span>
-                                            </div>
-                                            <div class="text-right">
-                                                <div class="${isFeaturedAction ? 'bg-brand-purple text-white' : 'bg-brand-purple-light text-brand-purple-dark'} inline-flex font-bold rounded-full px-3 py-1 text-xs uppercase tracking-wide">${escapeHTML(event.type)}</div>
-                                                <div class="mt-3">${timeHtml}</div>
-                                            </div>
-                                        </div>
-                                        <h3 class="font-bold text-2xl md:text-3xl mb-3">${escapeHTML(event.title)}</h3>
-                                        <p class="text-text-secondary leading-relaxed">${escapeHTML(event.description)}</p>
-                                        ${locationHtml}
-                                    </div>
-                                    <div class="${isFeaturedAction ? 'bg-brand-purple-light' : 'bg-gray-50'} border-t border-border-color p-4 flex items-center justify-between gap-3">
-                                        <span class="text-sm font-bold text-text-primary">${escapeHTML(event.formattedDateShort)}</span>
-                                        <a href="${escapeHTML(sanitizeUrl(event.url))}" class="font-bold text-brand-purple hover:underline" aria-label="View ${escapeHTML(event.title)} details" data-ph-event="event_details_click" data-ph-label="${escapeHTML(event.title)}" data-ph-metadata='{"section":"home_upcoming","event_id":"${escapeHTML(eventId)}"}'>View event details &rarr;</a>
-                                    </div>
-                                </article>
-                            `;
-                        }).join('');
-                        eventsContainer.className = upcomingEvents.length < 3
-                            ? 'grid md:grid-cols-2 gap-6 lg:max-w-5xl'
-                            : 'grid md:grid-cols-2 lg:grid-cols-3 gap-6';
-                        observeReveals();
-                    } else {
-                        eventsContainer.innerHTML = `
-                            <div class="col-span-full flex flex-col items-center justify-center py-12 px-6 bg-white rounded-xl border border-border-color border-dashed" role="status">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                </svg>
-                                <h3 class="text-xl font-bold text-brand-purple-dark mb-2">No upcoming events</h3>
-                                <p class="text-text-secondary mb-6 text-center max-w-md">There are no events scheduled for the near future. Check out our past events.</p>
-                                <a href="events.html#past-events" class="btn btn-outline">View Past Events</a>
-                            </div>
-                        `;
+            const refreshEvents = () => {
+                clearTimeout(nextEventTimer);
+                const now = Date.now();
+                let nextEnd = Infinity;
+                let count = 0;
+                for (const card of eventCards) {
+                    const end = Date.parse(card.dataset.eventEnd);
+                    const show = end > now && count < visibleSlots;
+                    card.hidden = !show;
+                    if (show) {
+                        count++;
+                        nextEnd = Math.min(nextEnd, end);
                     }
-                    safeCapture('home_events_loaded', { count: upcomingEvents.length });
-                } catch (error) {
-                    console.error('Error fetching events:', error);
-                    eventsContainer.insertAdjacentHTML('beforebegin', '<p class="mb-4 rounded-lg border border-yellow-300 bg-yellow-50 p-3 text-sm text-text-secondary" role="status">Live calendar updates could not be checked. Showing the latest events saved with this page.</p>');
                 }
+                emptyEvents.hidden = count > 0;
+                if (count) {
+                    nextEventTimer = setTimeout(refreshEvents, Math.min(nextEnd - now, 2147483647));
+                }
+                return count;
             };
 
-            // --- Load News ---
-            const loadNews = async () => {
-                const newsGridContainer = document.getElementById('news-grid-container');
-                 try {
-                    const response = await fetch('/news/news.json');
-                    if (!response.ok) throw new Error('Network response was not ok');
-                    const newsItems = await response.json();
+            safeCapture('home_events_loaded', { count: refreshEvents() });
+            window.addEventListener('pageshow', event => {
+                if (event.persisted) refreshEvents();
+            });
 
-                    const todayKey = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
-                    const sortedNews = newsItems
-                        .filter(item => (item.status || 'published') === 'published' && item.publishedAt && item.publishedAt <= todayKey)
-                        // Keep one editorially featured story first, then sort the remaining stories by date.
-                        .sort((a, b) => {
-                            if (a.featured !== b.featured) return a.featured ? -1 : 1;
-                            return a.publishedAt < b.publishedAt ? 1 : (a.publishedAt > b.publishedAt ? -1 : 0);
-                        })
-                        .slice(0, 3);
-
-                    // ⚡ Bolt: Format dates only for the sliced items to avoid expensive operations on hidden entries
-                    const newsDateFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-                    sortedNews.forEach(item => {
-                        item.formattedPublishedAt = newsDateFormatter.format(new Date(item.publishedAt + 'T00:00:00'));
-                    });
-
-                    if (sortedNews.length > 0) {
-                        const mainStory = sortedNews[0];
-                        const sideStories = sortedNews.slice(1);
-
-                        const mainStoryTag = Array.isArray(mainStory.tags) && mainStory.tags.length ? mainStory.tags[0] : 'Update';
-                        const mainStoryHtml = `
-                            <article class="news-card bg-white rounded-2xl border border-border-color overflow-hidden group" data-reveal>
-                                <a href="${escapeHTML(sanitizeUrl(mainStory.url))}" class="block news-card-media aspect-[16/9]" aria-label="Read ${escapeHTML(mainStory.title)}">
-                                    <img src="${escapeHTML(sanitizeUrl(mainStory.image || '/images/card.webp'))}" alt="${escapeHTML(mainStory.alt || '')}" loading="lazy" decoding="async">
-                                </a>
-                                <div class="p-6 md:p-8">
-                                    <div class="flex items-center gap-3 text-sm mb-4">
-                                        <span class="bg-brand-purple-light text-brand-purple-dark font-bold rounded-full px-3 py-1">${escapeHTML(mainStoryTag)}</span>
-                                        <span class="text-text-secondary">${escapeHTML(mainStory.formattedPublishedAt)}</span>
-                                    </div>
-                                    <h3 class="font-bold text-3xl md:text-4xl leading-tight mb-4">${escapeHTML(mainStory.title)}</h3>
-                                    <p class="text-text-secondary leading-relaxed">${escapeHTML(mainStory.description)}</p>
-                                    <a href="${escapeHTML(sanitizeUrl(mainStory.url))}" class="text-brand-purple font-bold mt-5 inline-block group-hover:underline" aria-label="Read ${escapeHTML(mainStory.title)}">Read the story →</a>
-                                </div>
-                            </article>`;
-
-                        const sideStoriesHtml = sideStories.map(story => {
-                            const storyTag = Array.isArray(story.tags) && story.tags.length ? story.tags[0] : 'Update';
-                            return `
-                                <article class="news-card bg-white rounded-2xl border border-border-color overflow-hidden group" data-reveal>
-                                    <a href="${escapeHTML(sanitizeUrl(story.url))}" class="block news-card-media aspect-[16/7]" aria-label="Read ${escapeHTML(story.title)}">
-                                        <img src="${escapeHTML(sanitizeUrl(story.image || '/images/card.webp'))}" alt="${escapeHTML(story.alt || '')}" loading="lazy" decoding="async">
-                                    </a>
-                                    <div class="p-5 md:p-6">
-                                        <div class="flex items-center gap-3 text-xs mb-3">
-                                            <span class="font-bold uppercase tracking-wide text-brand-purple">${escapeHTML(storyTag)}</span>
-                                            <span class="text-text-secondary">${escapeHTML(story.formattedPublishedAt)}</span>
-                                        </div>
-                                        <h3 class="font-bold text-xl md:text-2xl leading-tight mb-3">${escapeHTML(story.title)}</h3>
-                                        <p class="text-text-secondary text-sm leading-relaxed">${escapeHTML(story.description)}</p>
-                                        <a href="${escapeHTML(sanitizeUrl(story.url))}" class="text-brand-purple font-bold mt-4 inline-block group-hover:underline" aria-label="Read ${escapeHTML(story.title)}">Read the story →</a>
-                                    </div>
-                                </article>
-                            `;
-                        }).join('');
-
-                        newsGridContainer.innerHTML = `
-                            ${mainStoryHtml}
-                            <div class="space-y-6">
-                                ${sideStoriesHtml}
-                            </div>
-                        `;
-                        observeReveals();
-                    } else {
-                        newsGridContainer.innerHTML = `
-                            <div class="col-span-full flex flex-col items-center justify-center py-12 px-6 bg-white rounded-xl border border-border-color border-dashed" role="status">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H15M9 11l3 3m0 0l3-3m-3 3V8" />
-                                </svg>
-                                <h3 class="text-xl font-bold text-brand-purple-dark mb-2">No news to display</h3>
-                                <p class="text-text-secondary mb-6 text-center max-w-md">There are no recent news articles to display at this time.</p>
-                                <a href="news.html" class="btn btn-outline">View All News</a>
-                            </div>
-                        `;
-                    }
-                    safeCapture('home_news_loaded', { count: sortedNews.length });
-
-                } catch(error) {
-                    console.error('Error fetching news:', error);
-                    newsGridContainer.insertAdjacentHTML('beforebegin', '<p class="mb-4 rounded-lg border border-yellow-300 bg-yellow-50 p-3 text-sm text-text-secondary" role="status">Live news updates could not be checked. Showing the latest stories saved with this page.</p>');
-                }
-            };
-
-            // Initialize dynamic content loading
-            loadUpcomingEvents();
-            loadNews();
+            // The generated cards already reflect the published editorial order.
+            safeCapture('home_news_loaded', {
+                count: document.querySelectorAll('#news-grid-container .news-card').length
+            });
         });
     </script>
 </body>

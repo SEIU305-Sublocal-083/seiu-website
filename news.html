@@ -127,7 +127,7 @@
 </script>
 
         <link rel="stylesheet" href="/styles/tailwind.css">
-    <link rel="stylesheet" href="/styles/site-shell.css?v=20261006-ratification">
+    <link rel="stylesheet" href="/styles/site-shell.css?v=20261212-navigation">
     <link rel="stylesheet" href="/styles/archive.css">
     <noscript><style>.news-controls, .load-more-wrap, .results-status, .search-hint { display: none !important; }</style></noscript>
 <style>
@@ -468,7 +468,8 @@
         <noscript><style>
             @media (max-width: 1023px) {
                 [data-site-shell-header] { position:static; }
-                [data-site-shell-header] #mobile-menu { display:block; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu { display:flex; flex-wrap:wrap; justify-content:center; position:static; max-height:none; }
+                [data-site-shell-header] #mobile-menu a { padding:0.625rem 0.75rem; font-size:1rem; line-height:1.5; }
                 [data-site-shell-header] #mobile-menu-button { display:none; }
             }
         </style></noscript>
@@ -481,27 +482,22 @@
 
             const setOpen = (open) => {
                 menu.classList.toggle('hidden', !open);
-                menu.classList.remove('is-open');
                 button.setAttribute('aria-expanded', String(open));
                 button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             };
 
-            button.addEventListener('click', (event) => {
-                event.stopImmediatePropagation();
+            button.addEventListener('click', () => {
                 setOpen(button.getAttribute('aria-expanded') !== 'true');
-            }, { capture: true });
+            });
             menu.addEventListener('click', (event) => {
                 if (!event.target.closest('a')) return;
-                event.stopImmediatePropagation();
                 setOpen(false);
-            }, { capture: true });
+            });
             document.addEventListener('keydown', (event) => {
                 if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
-                event.stopImmediatePropagation();
                 setOpen(false);
                 button.focus();
-            }, { capture: true });
-            setOpen(false);
+            });
         })();
     </script>
 <!-- SITE SHELL: HEADER END -->
@@ -528,7 +524,7 @@
                 <!-- NEWS_LEAD_START -->
                 <article class="lead-story" id="lead-story">
                     <a class="lead-image-wrap" href="/news/2026-11-02-we-won-three-percent.html">
-                        <img src="/images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business.webp" alt="Austin Hall’s red brick facade and tall windows in warm sunlight, with the building’s name above the entrance." width="1200" height="675" fetchpriority="high">
+                        <img src="/images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-960w.webp" srcset="/images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-480w.webp 480w, /images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-768w.webp 768w, /images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-960w.webp 960w, /images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-1200w.webp 1200w" sizes="(max-width: 540px) calc(100vw - 2rem), (max-width: 800px) calc(100vw - 3rem), (max-width: 1050px) calc(54vw - 1.7rem), min(calc(38vw - 1.65rem), 459px)" width="1368" height="912" alt="Austin Hall’s red brick facade and tall windows in warm sunlight, with the building’s name above the entrance." fetchpriority="high">
                     </a>
                     <div class="lead-copy">
                         <div class="story-kicker"><span>Lead story · Bargaining</span><time datetime="2026-11-02">November 2, 2026</time></div>
@@ -543,14 +539,14 @@
                     <div class="latest-heading"><h2 id="latest-heading">Latest</h2><span id="latest-count">
 8 recent stories
 </span></div>
-                    <div class="latest-list" id="latest-list" tabindex="0" aria-label="Eight latest Local 083 stories">
+                    <div class="latest-list" id="latest-list" tabindex="0" aria-label="Latest Local 083 stories">
                         <a class="latest-item" href="/news/2026-11-24-oregon-hb-4124-survey.html">
                             <span class="latest-thumb"><img src="/images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-192.webp" alt="" width="96" height="96" loading="lazy"><span class="latest-icon " aria-hidden="true">•</span></span>
                             <span class="latest-copy"><time class="latest-date" datetime="2026-11-24">Nov 24, 2026</time><span class="latest-title">Oregon’s HB 4124 public higher education survey</span></span>
                             <span class="latest-arrow" aria-hidden="true">→</span>
                         </a>
                         <a class="latest-item" href="/news/2026-11-02-we-won-three-percent.html">
-                            <span class="latest-thumb"><img src="/images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business.webp" alt="" width="96" height="96" loading="lazy"><span class="latest-icon latest-icon-contract" aria-hidden="true">⇄</span></span>
+                            <span class="latest-thumb"><img src="/images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-192.webp" alt="" width="96" height="96" loading="lazy"><span class="latest-icon latest-icon-contract" aria-hidden="true">⇄</span></span>
                             <span class="latest-copy"><time class="latest-date" datetime="2026-11-02">Nov 2, 2026</time><span class="latest-title">We won a 3% raise. Here’s when you’ll see it.</span></span>
                             <span class="latest-arrow" aria-hidden="true">→</span>
                         </a>
@@ -580,7 +576,7 @@
                             <span class="latest-arrow" aria-hidden="true">→</span>
                         </a>
                         <a class="latest-item" href="/news/2026-09-27-bargaining-stakes.html">
-                            <span class="latest-thumb"><img src="/images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset.webp" alt="" width="96" height="96" loading="lazy"><span class="latest-icon latest-icon-contract" aria-hidden="true">⇄</span></span>
+                            <span class="latest-thumb"><img src="/images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset-192.webp" alt="" width="96" height="96" loading="lazy"><span class="latest-icon latest-icon-contract" aria-hidden="true">⇄</span></span>
                             <span class="latest-copy"><time class="latest-date" datetime="2026-09-27">Sep 27, 2026</time><span class="latest-title">Historical: Wages remain unresolved as Oregon university workers prepare to strike</span></span>
                             <span class="latest-arrow" aria-hidden="true">→</span>
                         </a>
@@ -631,7 +627,7 @@ Showing 7 of 65 stories
 
             <div class="stories-grid" id="stories-grid">
                 <article class="story-card is-wide">
-                    <a class="story-image-link" href="/news/2026-11-24-oregon-hb-4124-survey.html"><img class="story-image" src="/images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union.webp" alt="The front entrance of Oregon State University’s Memorial Union." width="1200" height="675" loading="lazy"></a>
+                    <a class="story-image-link" href="/news/2026-11-24-oregon-hb-4124-survey.html"><img class="story-image" src="/images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-960w.webp" srcset="/images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-480w.webp 480w, /images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-768w.webp 768w, /images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-960w.webp 960w, /images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-1200w.webp 1200w" sizes="auto, (max-width: 800px) calc(100vw - 2rem), (max-width: 1050px) 52vw, min(35vw, 428px)" width="1600" height="900" alt="The front entrance of Oregon State University’s Memorial Union." loading="lazy"></a>
                     <div class="story-body">
                         <div class="story-meta"><span class="story-topic">Higher Education</span><time datetime="2026-11-24">November 24, 2026</time></div>
                         <h3><a href="/news/2026-11-24-oregon-hb-4124-survey.html">Oregon’s HB 4124 public higher education survey</a></h3>
@@ -640,7 +636,7 @@ Showing 7 of 65 stories
                     </div>
                 </article>
                 <article class="story-card">
-                    <a class="story-image-link" href="/news/2026-10-16-higher-ed-contract-summary.html"><img class="story-image" src="/images/logo.png" alt="SEIU Local 503 logo" width="1200" height="675" loading="lazy"></a>
+                    <a class="story-image-link" href="/news/2026-10-16-higher-ed-contract-summary.html"><img class="story-image" src="/images/logo.png" width="800" height="827" alt="SEIU Local 503 logo" loading="lazy"></a>
                     <div class="story-body">
                         <div class="story-meta"><span class="story-topic">Bargaining</span><time datetime="2026-10-16">October 16, 2026</time></div>
                         <h3><a href="/news/2026-10-16-higher-ed-contract-summary.html">2026 Higher Ed contract summary for OSU classified staff</a></h3>
@@ -649,7 +645,7 @@ Showing 7 of 65 stories
                     </div>
                 </article>
                 <article class="story-card">
-                    <a class="story-image-link" href="/news/2026-10-16-what-our-new-contract-means.html"><img class="story-image" src="/images/logo.png" alt="SEIU Local 503 logo" width="1200" height="675" loading="lazy"></a>
+                    <a class="story-image-link" href="/news/2026-10-16-what-our-new-contract-means.html"><img class="story-image" src="/images/logo.png" width="800" height="827" alt="SEIU Local 503 logo" loading="lazy"></a>
                     <div class="story-body">
                         <div class="story-meta"><span class="story-topic">Bargaining</span><time datetime="2026-10-16">October 16, 2026</time></div>
                         <h3><a href="/news/2026-10-16-what-our-new-contract-means.html">What our new contract means: key dates and next steps</a></h3>
@@ -658,7 +654,7 @@ Showing 7 of 65 stories
                     </div>
                 </article>
                 <article class="story-card">
-                    <a class="story-image-link" href="/news/2026-10-15-we-have-a-new-contract.html"><img class="story-image" src="/images/logo.png" alt="SEIU Local 503 logo" width="1200" height="675" loading="lazy"></a>
+                    <a class="story-image-link" href="/news/2026-10-15-we-have-a-new-contract.html"><img class="story-image" src="/images/logo.png" width="800" height="827" alt="SEIU Local 503 logo" loading="lazy"></a>
                     <div class="story-body">
                         <div class="story-meta"><span class="story-topic">Bargaining</span><time datetime="2026-10-15">October 15, 2026</time></div>
                         <h3><a href="/news/2026-10-15-we-have-a-new-contract.html">We Did It – We Have a New Contract!</a></h3>
@@ -667,7 +663,7 @@ Showing 7 of 65 stories
                     </div>
                 </article>
                 <article class="story-card theme-leadership">
-                    <a class="story-image-link" href="/news/2026-10-14-membership-coordinator-nominations.html"><img class="story-image" src="/images/logo.png" alt="SEIU Local 503 logo" width="1200" height="675" loading="lazy"></a>
+                    <a class="story-image-link" href="/news/2026-10-14-membership-coordinator-nominations.html"><img class="story-image" src="/images/logo.png" width="800" height="827" alt="SEIU Local 503 logo" loading="lazy"></a>
                     <div class="story-body">
                         <div class="story-meta"><span class="story-topic">Membership</span><time datetime="2026-10-13">October 13, 2026</time></div>
                         <h3><a href="/news/2026-10-14-membership-coordinator-nominations.html">2026 Membership Coordinator nominations have closed</a></h3>
@@ -676,7 +672,7 @@ Showing 7 of 65 stories
                     </div>
                 </article>
                 <article class="story-card theme-update">
-                    <a class="story-image-link" href="/news/2026-09-28-we-won.html"><img class="story-image" src="/images/logo.png" alt="SEIU Local 503 logo" width="1200" height="675" loading="lazy"></a>
+                    <a class="story-image-link" href="/news/2026-09-28-we-won.html"><img class="story-image" src="/images/logo.png" width="800" height="827" alt="SEIU Local 503 logo" loading="lazy"></a>
                     <div class="story-body">
                         <div class="story-meta"><span class="story-topic">Bargaining</span><time datetime="2026-09-28">September 28, 2026</time></div>
                         <h3><a href="/news/2026-09-28-we-won.html">Tentative agreement: the strike has been called off</a></h3>
@@ -685,7 +681,7 @@ Showing 7 of 65 stories
                     </div>
                 </article>
                 <article class="story-card theme-update">
-                    <a class="story-image-link" href="/news/2026-09-27-bargaining-stakes.html"><img class="story-image" src="/images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset.webp" alt="Kerr Administration Building at Oregon State University silhouetted against an orange sunset and dark blue sky." width="1200" height="675" loading="lazy"></a>
+                    <a class="story-image-link" href="/news/2026-09-27-bargaining-stakes.html"><img class="story-image" src="/images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset-960w.webp" srcset="/images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset-480w.webp 480w, /images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset-768w.webp 768w, /images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset-960w.webp 960w, /images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset-1200w.webp 1200w" sizes="auto, (max-width: 800px) calc(100vw - 2rem), (max-width: 1050px) 52vw, min(35vw, 428px)" width="1200" height="630" alt="Kerr Administration Building at Oregon State University silhouetted against an orange sunset and dark blue sky." loading="lazy"></a>
                     <div class="story-body">
                         <div class="story-meta"><span class="story-topic">Bargaining</span><time datetime="2026-09-27">September 27, 2026</time></div>
                         <h3><a href="/news/2026-09-27-bargaining-stakes.html">Historical: Wages remain unresolved as Oregon university workers prepare to strike</a></h3>
@@ -2384,9 +2380,6 @@ Showing 7 of 65 stories
         ];
 
         const elements = {
-            lead: document.getElementById('lead-story'),
-            latest: document.getElementById('latest-list'),
-            latestCount: document.getElementById('latest-count'),
             grid: document.getElementById('stories-grid'),
             search: document.getElementById('news-search'),
             sort: document.getElementById('news-sort'),
@@ -2403,7 +2396,6 @@ Showing 7 of 65 stories
             return parts;
         }, {});
         const todayString = `${oregonDateParts.year}-${oregonDateParts.month}-${oregonDateParts.day}`;
-        const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
         const longDateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
         const escapeHtml = (value = '') => String(value)
@@ -2414,7 +2406,7 @@ Showing 7 of 65 stories
             return /^(javascript|data):/i.test(url) ? '#' : url;
         };
 
-        const formatDate = (date, long = false) => (long ? longDateFormat : dateFormat).format(new Date(`${date}T12:00:00`));
+        const formatDate = (date) => longDateFormat.format(new Date(`${date}T12:00:00`));
         const primaryTopic = (article) => article.tags?.[0] || 'Update';
 
         const themeClass = (article) => {
@@ -2426,81 +2418,192 @@ Showing 7 of 65 stories
             return '';
         };
 
-        const latestIcon = (article) => {
-            const tags = article.tags || [];
-            if (tags.includes('Events') || tags.includes('Membership Meetings')) return { symbol: '◫', className: 'latest-icon-events' };
-            if (tags.includes('Action') || tags.includes('Rally')) return { symbol: '✦', className: 'latest-icon-action' };
-            if (tags.includes('Leadership')) return { symbol: '★', className: 'latest-icon-leadership' };
-            if (tags.includes('Contract') || tags.includes('Benefits') || tags.includes('Economics') || tags.includes('Bargaining')) return { symbol: '⇄', className: 'latest-icon-contract' };
-            if (tags.includes('Update')) return { symbol: '!', className: 'latest-icon-update' };
-            return { symbol: '•', className: '' };
-        };
-
         const isPublic = (article) => {
             const status = article.status || 'published';
             if (status !== 'published') return false;
             return !article.publishedAt || article.publishedAt <= todayString;
         };
 
-        const photoCredit = (article) => article.url.includes('mcnary-field-rally-recap') ? 'Photo by Sylv Sharp, SEIU 503' : '';
+        const newsImages = {
+          "/images/01d4b1b3-b65e-4614-9618-4eeba50f6407-Barg-Update.webp": {
+            "src": "/images/01d4b1b3-b65e-4614-9618-4eeba50f6407-Barg-Update.webp",
+            "srcset": "",
+            "width": 997,
+            "height": 561
+          },
+          "/images/2026-bargaining-zoom-backgrounds.webp": {
+            "src": "/images/2026-bargaining-zoom-backgrounds.webp",
+            "srcset": "",
+            "width": 1200,
+            "height": 675
+          },
+          "/images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd.webp": {
+            "src": "/images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd-960w.webp",
+            "srcset": "/images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd-480w.webp 480w, /images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd-960w.webp 960w, /images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd-1440w.webp 1440w",
+            "width": 1800,
+            "height": 1084
+          },
+          "/images/452eb3b6-e72b-43ec-9698-bde681a4df9f-Fighting-for-Higher-Education-Banner.webp": {
+            "src": "/images/452eb3b6-e72b-43ec-9698-bde681a4df9f-Fighting-for-Higher-Education-Banner.webp",
+            "srcset": "",
+            "width": 546,
+            "height": 298
+          },
+          "/images/54af20ff-cd31-4c1e-96b9-2907c2687a77-NOV-FALL-COLA.webp": {
+            "src": "/images/54af20ff-cd31-4c1e-96b9-2907c2687a77-NOV-FALL-COLA.webp",
+            "srcset": "",
+            "width": 5711,
+            "height": 3212
+          },
+          "/images/5f3a029f-1677-401d-a54a-ad59730b2453-osu-rally-johnny.webp": {
+            "src": "/images/5f3a029f-1677-401d-a54a-ad59730b2453-osu-rally-johnny.webp",
+            "srcset": "",
+            "width": 600,
+            "height": 381
+          },
+          "/images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset.webp": {
+            "src": "/images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset-960w.webp",
+            "srcset": "/images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset-480w.webp 480w, /images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset-768w.webp 768w, /images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset-960w.webp 960w, /images/654789f0-b8ca-4ba8-96a0-531ad89d38a1-kerr-administration-sunset-1200w.webp 1200w",
+            "width": 1200,
+            "height": 630
+          },
+          "/images/6c1b0ab7-5dff-4b01-a1da-9cda46e5c729.png": {
+            "src": "/images/6c1b0ab7-5dff-4b01-a1da-9cda46e5c729.png",
+            "srcset": "",
+            "width": 590,
+            "height": 336
+          },
+          "/images/6eb56f3e-5b51-43f9-8212-91b5ff76a83a-august-bargaining-team.webp": {
+            "src": "/images/6eb56f3e-5b51-43f9-8212-91b5ff76a83a-august-bargaining-team.webp",
+            "srcset": "",
+            "width": 2560,
+            "height": 1736
+          },
+          "/images/70197688-ecfb-482c-890e-6902b235e21e-2025-10-23-Kary-Bowling.webp": {
+            "src": "/images/70197688-ecfb-482c-890e-6902b235e21e-2025-10-23-Kary-Bowling-960w.webp",
+            "srcset": "/images/70197688-ecfb-482c-890e-6902b235e21e-2025-10-23-Kary-Bowling-480w.webp 480w, /images/70197688-ecfb-482c-890e-6902b235e21e-2025-10-23-Kary-Bowling-960w.webp 960w",
+            "width": 5091,
+            "height": 2864
+          },
+          "/images/719dac94-a776-4f31-b327-08861bd991d5-icecream.webp": {
+            "src": "/images/719dac94-a776-4f31-b327-08861bd991d5-icecream.webp",
+            "srcset": "/images/719dac94-a776-4f31-b327-08861bd991d5-icecream-480w.webp 480w, /images/719dac94-a776-4f31-b327-08861bd991d5-icecream-900w.webp 900w",
+            "width": 900,
+            "height": 500
+          },
+          "/images/72c22a0d-7a5e-4d75-beb3-7a48f91a1554-bargaining-starts.webp": {
+            "src": "/images/72c22a0d-7a5e-4d75-beb3-7a48f91a1554-bargaining-starts.webp",
+            "srcset": "",
+            "width": 2048,
+            "height": 1272
+          },
+          "/images/75964049-46c7-4f61-9201-23b91585799b-higher-ed-bargaining-campaign.webp": {
+            "src": "/images/75964049-46c7-4f61-9201-23b91585799b-higher-ed-bargaining-campaign.webp",
+            "srcset": "",
+            "width": 2560,
+            "height": 1440
+          },
+          "/images/78573217-cbca-431e-af2e-c9c2a5ff4e27-damien-speaks.webp": {
+            "src": "/images/78573217-cbca-431e-af2e-c9c2a5ff4e27-damien-speaks-960w.webp",
+            "srcset": "/images/78573217-cbca-431e-af2e-c9c2a5ff4e27-damien-speaks-960w.webp 960w, /images/78573217-cbca-431e-af2e-c9c2a5ff4e27-damien-speaks-1440w.webp 1440w, /images/78573217-cbca-431e-af2e-c9c2a5ff4e27-damien-speaks-1920w.webp 1920w",
+            "width": 2560,
+            "height": 1707
+          },
+          "/images/83a4a1c4-4d9a-482a-8ad9-a3e73c338df3-wngr-barg-update.webp": {
+            "src": "/images/83a4a1c4-4d9a-482a-8ad9-a3e73c338df3-wngr-barg-update.webp",
+            "srcset": "",
+            "width": 4032,
+            "height": 3024
+          },
+          "/images/899a3c4c-64d4-479a-ac4c-c6bdbb838a87-osu-rally.webp": {
+            "src": "/images/899a3c4c-64d4-479a-ac4c-c6bdbb838a87-osu-rally.webp",
+            "srcset": "",
+            "width": 400,
+            "height": 472
+          },
+          "/images/989fb357-b161-4ae0-a2b0-3b0ca7808420-seiu-salem.jpg": {
+            "src": "/images/989fb357-b161-4ae0-a2b0-3b0ca7808420-seiu-salem.jpg",
+            "srcset": "",
+            "width": 1200,
+            "height": 675
+          },
+          "/images/9c0addce-e409-4fbf-a748-467a5b449f54-uo-rally.webp": {
+            "src": "/images/9c0addce-e409-4fbf-a748-467a5b449f54-uo-rally.webp",
+            "srcset": "",
+            "width": 2560,
+            "height": 1707
+          },
+          "/images/a1e459b1-0199-4598-a857-caccff69e1fc-melissa-opening-statement.webp": {
+            "src": "/images/a1e459b1-0199-4598-a857-caccff69e1fc-melissa-opening-statement.webp",
+            "srcset": "",
+            "width": 2560,
+            "height": 1707
+          },
+          "/images/b568a7b5-d177-4336-af4c-beb1f8e16315-winter-mu-2026-kickoff.webp": {
+            "src": "/images/b568a7b5-d177-4336-af4c-beb1f8e16315-winter-mu-2026-kickoff.webp",
+            "srcset": "",
+            "width": 1080,
+            "height": 608
+          },
+          "/images/b5f74535-d5eb-45a4-9f00-096bb7ae7619-wou-rally.webp": {
+            "src": "/images/b5f74535-d5eb-45a4-9f00-096bb7ae7619-wou-rally.webp",
+            "srcset": "",
+            "width": 1545,
+            "height": 1999
+          },
+          "/images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business.webp": {
+            "src": "/images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-960w.webp",
+            "srcset": "/images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-480w.webp 480w, /images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-768w.webp 768w, /images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-960w.webp 960w, /images/b9374f7d-7ea7-48f3-b5c6-ed786bb6c7f6-austin-hall-college-of-business-1200w.webp 1200w",
+            "width": 1368,
+            "height": 912
+          },
+          "/images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union.webp": {
+            "src": "/images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-960w.webp",
+            "srcset": "/images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-480w.webp 480w, /images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-768w.webp 768w, /images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-960w.webp 960w, /images/bcc4cf8b-f5d8-4e17-a506-5a4e304eb05e-osu-memorial-union-1200w.webp 1200w",
+            "width": 1600,
+            "height": 900
+          },
+          "/images/card.webp": {
+            "src": "/images/card.webp",
+            "srcset": "",
+            "width": 1280,
+            "height": 720
+          },
+          "/images/dc1bcafa-58bc-41d7-b01a-6fbada691fc8-uw-workers-we-keep-uw-running-procession.webp": {
+            "src": "/images/dc1bcafa-58bc-41d7-b01a-6fbada691fc8-uw-workers-we-keep-uw-running-procession.webp",
+            "srcset": "",
+            "width": 1080,
+            "height": 810
+          },
+          "/images/e094c84e-0fca-47dc-b66c-33678f10be2f-eou-classified-staff.webp": {
+            "src": "/images/e094c84e-0fca-47dc-b66c-33678f10be2f-eou-classified-staff.webp",
+            "srcset": "",
+            "width": 600,
+            "height": 450
+          },
+          "/images/f957de47-b518-4afb-9831-921c21873253-psu-rally.webp": {
+            "src": "/images/f957de47-b518-4afb-9831-921c21873253-psu-rally.webp",
+            "srcset": "",
+            "width": 2560,
+            "height": 1707
+          },
+          "/images/logo.png": {
+            "src": "/images/logo.png",
+            "srcset": "",
+            "width": 800,
+            "height": 827
+          },
+          "/images/og-higher-ed-bargaining-2026.webp": {
+            "src": "/images/og-higher-ed-bargaining-2026.webp",
+            "srcset": "",
+            "width": 1200,
+            "height": 630
+          }
+        };
 
         const responsiveImage = (rawUrl) => {
             const url = safeUrl(rawUrl || '/images/card.webp');
-            if (url === '/images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd.webp') {
-                return {
-                    src: '/images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd-960w.webp',
-                    srcset: '/images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd-480w.webp 480w, /images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd-960w.webp 960w, /images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd-1440w.webp 1440w',
-                    width: 1800,
-                    height: 1084
-                };
-            }
-            return { src: url, srcset: '', width: 1200, height: 675 };
-        };
-
-        const thumbnailUrl = (rawUrl) => {
-            const url = safeUrl(rawUrl || '/images/card.webp');
-            const thumbnails = {
-                '/images/card.webp': '/images/card-192.webp',
-                '/images/2026-bargaining-zoom-backgrounds.webp': '/images/2026-bargaining-zoom-backgrounds-192.webp',
-                '/images/3cd44f56-3666-4fa5-82ac-4bf3b8b00c0d-june-30-rally-speaker-with-camera.webp': '/images/3cd44f56-3666-4fa5-82ac-4bf3b8b00c0d-june-30-rally-speaker-with-camera-192.webp',
-                '/images/83a4a1c4-4d9a-482a-8ad9-a3e73c338df3-wngr-barg-update.webp': '/images/83a4a1c4-4d9a-482a-8ad9-a3e73c338df3-wngr-barg-update-192.webp',
-                '/images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd.webp': '/images/2cef7759-042d-4a05-9496-7eefff439a5e-june-30-rally-speaker-and-crowd-192.webp'
-            };
-            return thumbnails[url] || url;
-        };
-
-        const renderTopStories = () => {
-            const featured = state.articles.find((article) => article.featured)
-                || state.articles.find((article) => article.image && !article.image.endsWith('/card.webp'))
-                || state.articles[0];
-            if (!featured) return;
-            state.leadUrl = featured.url;
-
-            const credit = photoCredit(featured);
-            const leadImage = responsiveImage(featured.image);
-            elements.lead.innerHTML = `
-                <a class="lead-image-wrap" href="${escapeHtml(safeUrl(featured.url))}">
-                    <img src="${escapeHtml(leadImage.src)}"${leadImage.srcset ? ` srcset="${escapeHtml(leadImage.srcset)}" sizes="(max-width: 767px) calc(100vw - 2rem), 55vw"` : ''} alt="${escapeHtml(featured.alt || featured.title)}" width="${leadImage.width}" height="${leadImage.height}" fetchpriority="high">
-                    ${credit ? `<span class="photo-credit">${escapeHtml(credit)}</span>` : ''}
-                </a>
-                <div class="lead-copy">
-                    <div class="story-kicker"><span>Lead story · ${escapeHtml(primaryTopic(featured))}</span><time datetime="${escapeHtml(featured.publishedAt)}">${escapeHtml(formatDate(featured.publishedAt, true))}</time></div>
-                    <h2>${escapeHtml(featured.title)}</h2>
-                    <p>${escapeHtml(featured.description)}</p>
-                    <a class="story-link" href="${escapeHtml(safeUrl(featured.url))}">Read the story <span aria-hidden="true">→</span></a>
-                </div>`;
-
-            const latest = state.articles.slice(0, 8);
-            elements.latestCount.textContent = `${latest.length} recent ${latest.length === 1 ? 'story' : 'stories'}`;
-            elements.latest.setAttribute('aria-label', `${latest.length} latest Local 083 ${latest.length === 1 ? 'story' : 'stories'}`);
-            elements.latest.innerHTML = latest.map((article) => {
-                const icon = latestIcon(article);
-                return `<a class="latest-item" href="${escapeHtml(safeUrl(article.url))}">
-                    <span class="latest-thumb"><img src="${escapeHtml(thumbnailUrl(article.image))}" alt="" width="96" height="96" loading="lazy"><span class="latest-icon ${icon.className}" aria-hidden="true">${icon.symbol}</span></span>
-                    <span class="latest-copy"><time class="latest-date" datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(formatDate(article.publishedAt))}</time><span class="latest-title">${escapeHtml(article.title)}</span></span>
-                    <span class="latest-arrow" aria-hidden="true">→</span>
-                </a>`;
-            }).join('');
+            return newsImages[url] || { src: url, srcset: '', width: 1200, height: 675 };
         };
 
         const filteredStories = () => {
@@ -2522,9 +2625,9 @@ Showing 7 of 65 stories
             const wide = index === 0 ? ' is-wide' : '';
             const cardImage = responsiveImage(article.image);
             return `<article class="story-card ${themeClass(article)}${wide}" style="animation-delay:${Math.min(index * 45, 270)}ms">
-                <a class="story-image-link" href="${escapeHtml(safeUrl(article.url))}"><img class="story-image" src="${escapeHtml(cardImage.src)}"${cardImage.srcset ? ` srcset="${escapeHtml(cardImage.srcset)}" sizes="(max-width: 767px) calc(100vw - 2rem), 50vw"` : ''} alt="${escapeHtml(article.alt || article.title)}" width="${cardImage.width}" height="${cardImage.height}" loading="lazy"></a>
+                <a class="story-image-link" href="${escapeHtml(safeUrl(article.url))}"><img class="story-image" src="${escapeHtml(cardImage.src)}"${cardImage.srcset ? ` srcset="${escapeHtml(cardImage.srcset)}" sizes="auto, (max-width: 800px) calc(100vw - 2rem), (max-width: 1050px) 52vw, min(35vw, 428px)"` : ''} alt="${escapeHtml(article.alt || article.title)}" width="${cardImage.width}" height="${cardImage.height}" loading="lazy"></a>
                 <div class="story-body">
-                    <div class="story-meta"><span class="story-topic">${escapeHtml(primaryTopic(article))}</span><time datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(formatDate(article.publishedAt, true))}</time></div>
+                    <div class="story-meta"><span class="story-topic">${escapeHtml(primaryTopic(article))}</span><time datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(formatDate(article.publishedAt))}</time></div>
                     <h3><a href="${escapeHtml(safeUrl(article.url))}">${escapeHtml(article.title)}</a></h3>
                     <p class="story-description">${escapeHtml(article.description)}</p>
                     <div class="story-footer"><span class="story-author">${escapeHtml(article.author?.name || 'SEIU Local 503, Local 083')}</span><a class="story-read" href="${escapeHtml(safeUrl(article.url))}" aria-label="Read ${escapeHtml(article.title)}">Read the story →</a></div>
@@ -2539,11 +2642,14 @@ Showing 7 of 65 stories
             window.history.replaceState({}, '', `${url.pathname}${url.search}`);
         };
 
-        const renderStories = () => {
+        const renderStories = (appendFrom = 0) => {
             const articles = filteredStories();
             const visible = articles.slice(0, state.limit);
             if (!visible.length) {
                 elements.grid.innerHTML = '<div class="empty-state" role="status"><svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-4 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg><h3>No stories found</h3><p>Try another search term or clear the topic filter.</p><button type="button" class="btn btn-outline mt-4" onclick="document.getElementById(\'clear-filters\').click()">Clear Filters</button></div>';
+            } else if (appendFrom) {
+                const cards = visible.slice(appendFrom).map((article, index) => storyCard(article, appendFrom + index));
+                elements.grid.insertAdjacentHTML('beforeend', cards.join(''));
             } else {
                 elements.grid.innerHTML = visible.map(storyCard).join('');
             }
@@ -2555,16 +2661,22 @@ Showing 7 of 65 stories
             document.querySelectorAll('.topic-button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.topic === state.topic)));
         };
 
-        const initialize = (articles) => {
-            state.articles = articles.filter(isPublic).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+        const initialize = () => {
+            // The build sorts the published snapshot and selects the lead once.
+            state.articles = fallbackNews.filter(isPublic);
+            state.leadUrl = document.querySelector('#lead-story .story-link').getAttribute('href');
             const params = new URLSearchParams(window.location.search);
             const requestedTopic = params.get('tag');
             const validTopics = ['All', 'Bargaining', 'Events', 'Action', 'Update', 'Contract', 'Español'];
             state.topic = validTopics.find((topic) => topic.toLowerCase() === String(requestedTopic || '').toLowerCase()) || 'All';
             state.search = params.get('q') || '';
             elements.search.value = state.search;
-            renderTopStories();
-            renderStories();
+            if (state.search || state.topic !== 'All' || state.articles.length !== fallbackNews.length) {
+                renderStories();
+            } else {
+                // Keep the existing seven cards, lead, and thumbnails in the DOM.
+                elements.loadMore.hidden = state.articles.length <= state.limit + 1;
+            }
         };
 
         document.querySelectorAll('.topic-button').forEach((button) => button.addEventListener('click', () => {
@@ -2582,41 +2694,14 @@ Showing 7 of 65 stories
         });
 
         elements.sort.addEventListener('change', () => { state.sort = elements.sort.value; state.limit = 7; renderStories(); });
-        elements.loadMore.addEventListener('click', () => { state.limit += 6; renderStories(); });
+        elements.loadMore.addEventListener('click', () => {
+            const previousLimit = state.limit;
+            state.limit += 6;
+            renderStories(previousLimit);
+        });
         elements.clear.addEventListener('click', () => { state.search = ''; state.topic = 'All'; state.limit = 7; elements.search.value = ''; updateUrl(); renderStories(); });
 
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuButton.addEventListener('click', () => {
-            const isOpen = mobileMenu.classList.toggle('is-open');
-            mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
-            mobileMenuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-            mobileMenuButton.textContent = isOpen ? '×' : '☰';
-        });
-        mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-            mobileMenu.classList.remove('is-open');
-            mobileMenuButton.setAttribute('aria-expanded', 'false');
-            mobileMenuButton.setAttribute('aria-label', 'Open menu');
-            mobileMenuButton.textContent = '☰';
-        }));
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && mobileMenuButton.getAttribute('aria-expanded') === 'true') {
-                mobileMenu.classList.remove('is-open');
-                mobileMenuButton.setAttribute('aria-expanded', 'false');
-                mobileMenuButton.setAttribute('aria-label', 'Open menu');
-                mobileMenuButton.textContent = '☰';
-                mobileMenuButton.focus();
-            }
-        });
-
-        fetch('/news/news.json')
-            .then((response) => {
-                if (!response.ok) throw new Error(`News request failed with ${response.status}`);
-                return response.json();
-            })
-            .then((articles) => initialize(Array.isArray(articles) ? articles : fallbackNews))
-            .catch(() => initialize(fallbackNews));
+        initialize();
     </script>
 </body>
 </html>
