@@ -232,6 +232,12 @@ RSS is part of `python3 scripts/build_site.py`. Commit feed changes alongside th
 
 Scheduled news is the one automated publishing exception: `.github/workflows/publish-scheduled-news.yml` promotes due stories to `published`, removes `noindex`, runs the same full site build and quality check, and commits all resulting files together.
 
+## Removed pages
+
+When retiring a URL, remove it from navigation and the sitemap. Add the old path, a brief explanation and the most useful public link to `js/removed-pages.js`. GitHub Pages serves `404.html` at the original address. Unknown addresses keep the ordinary missing-page message. Without JavaScript, visitors can still browse both archives and contact the local.
+
+Only add an Internet Archive link after opening the capture and verifying the published page and date. Use the published URL for archived material. Keep internal drafts, templates, editor files and private links out of the archive links.
+
 ## Wayback Machine Archiving (Automated)
 
 This site can be automatically submitted to Internet Archive's Save Page Now using:
