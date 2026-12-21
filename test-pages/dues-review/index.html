@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Estimate your SEIU 503 dues | Local 083 organizer review</title>
+  <link rel="stylesheet" href="review.css">
+  <script src="calculator.js" defer></script>
+</head>
+<body>
+  <header><strong>SEIU Local 083</strong><span>Organizer review</span></header>
+  <main>
+    <p class="eyebrow">Oregon State University · Classified staff</p>
+    <h1>Estimate your union dues</h1>
+    <p class="intro">See how much SEIU 503 membership would cost each month. Your pay stays in this browser tab.</p>
+    <noscript>Enable JavaScript to calculate an estimate.</noscript>
+    <div class="grid">
+      <section class="panel" aria-labelledby="input-heading">
+        <h2 id="input-heading">Regular gross pay</h2>
+        <fieldset>
+          <legend>Pay period</legend>
+          <label><input name="period" type="radio" value="monthly" checked> Monthly</label>
+          <label><input name="period" type="radio" value="yearly"> Yearly</label>
+        </fieldset>
+        <label for="gross" id="gross-label">Monthly pay before taxes ($)</label>
+        <input type="text" id="gross" inputmode="decimal" autocomplete="off" value="4000.00" aria-describedby="help error">
+        <p class="hint" id="help">Exclude overtime and premium pay.</p>
+        <p class="error" id="error" role="alert"></p>
+        <button type="button" id="reset">Reset example</button>
+      </section>
+      <section class="panel results" aria-labelledby="result-heading">
+        <h2 id="result-heading">Estimated monthly dues</h2>
+        <output class="big" id="monthly" for="gross" aria-labelledby="result-heading">—</output>
+        <dl>
+          <div><dt>Base dues (1.7%, $5 minimum)</dt><dd id="portion">—</dd></div>
+          <div><dt>Issues assessment</dt><dd id="assessment">—</dd></div>
+          <div><dt>Estimated yearly dues</dt><dd id="yearly">—</dd></div>
+        </dl>
+        <p class="hint" id="status">Example based on $4,000 per month.</p>
+      </section>
+    </div>
+    <section class="notes">
+      <h2>How the estimate works</h2>
+      <p>Base dues are 1.7% of regular monthly pay, with a $5 minimum. We then add a <a href="https://seiu503.org/join-us/">$2.75 monthly assessment</a>. We assume 12 equal paid months and round monthly pay and dues to cents before projecting a year.</p>
+      <p>Payroll deductions may vary. For irregular pay, unpaid months or questions about eligible earnings, check with Local 083. Voluntary CAPE contributions are separate.</p>
+      <p><a href="https://seiu503.org/wp-content/uploads/2026/12/2026-English-Bylaws-rev-10-14-26.pdf">SEIU 503 bylaws, Article XVIII §1(a) (PDF)</a> ·
+        <a href="https://local109.seiu503.org/union-dues-frequently-asked-questions/">Local 109 dues FAQ</a> ·
+        <a href="https://seiu503.org/wp-content/uploads/2025/04/Where-do-your-union-dues-go-flyer-updated-April-2025.pdf">Where dues go (PDF)</a></p>
+    </section>
+  </main>
+</body>
+</html>
