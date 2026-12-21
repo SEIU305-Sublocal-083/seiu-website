@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Contract pay estimate | Local 083 organizer review</title>
+  <link rel="stylesheet" href="review.css">
+  <script defer src="calculator.js"></script>
+</head>
+<body>
+<header><strong>SEIU Local 083</strong><span>Organizer review</span></header>
+<main>
+  <p class="eyebrow">OSU classified staff · Contract value</p>
+  <h1>What do the raises add to my pay?</h1>
+  <p class="intro">Estimate how our negotiated cost-of-living adjustments (COLAs) change your gross pay. Each raise adds 3% to the previous base rate.</p>
+  <div class="grid">
+    <section class="panel" aria-labelledby="inputs">
+      <h2 id="inputs">Your starting pay</h2>
+      <label for="rate">Hourly base rate ($)</label>
+      <input id="rate" type="text" inputmode="decimal" value="25.00" autocomplete="off" aria-describedby="rate-error">
+      <p class="error" id="rate-error" hidden></p>
+      <label for="hours">Regular hours per week</label>
+      <input id="hours" type="text" inputmode="decimal" value="40" autocomplete="off" aria-describedby="hours-error">
+      <p class="error" id="hours-error" hidden></p>
+      <fieldset>
+        <legend>Which rate did you enter?</legend>
+        <label><input type="radio" name="baseline" value="one" checked> Nov 1, 2026 – Oct 31, 2027</label>
+        <label><input type="radio" name="baseline" value="both"> Just before Nov 1, 2026</label>
+      </fieldset>
+      <p class="hint">Use a rate from one of these periods. A rate from Nov 1, 2027 or later already includes both raises.</p>
+      <button type="button" id="reset">Reset example</button>
+      <p class="hint">Your entries stay on this page.</p>
+    </section>
+    <section class="panel results" aria-labelledby="estimate" aria-live="polite" aria-atomic="true">
+      <h2 id="estimate">Extra gross pay per year</h2>
+      <noscript>Enable JavaScript to see the estimate.</noscript>
+      <p class="big" id="gain">—</p>
+      <p id="comparison"></p>
+      <dl>
+        <div><dt id="first-label">Starting rate</dt><dd id="first">—</dd></div>
+        <div><dt>After the 2027 COLA</dt><dd id="last">—</dd></div>
+        <div><dt>Hourly increase</dt><dd id="difference">—</dd></div>
+        <div><dt>Increase from starting pay</dt><dd id="percent">—</dd></div>
+      </dl>
+      <p class="hint">This compares 52 weeks at the Nov 2027 rate with 52 weeks at your starting rate. It does not predict your 2027 earnings or take-home pay.</p>
+    </section>
+  </div>
+  <section class="notes">
+    <h2>How the estimate works</h2>
+    <p>We multiply your starting rate by 1.03 once or twice. Two raises compound to 6.09%. We multiply the unrounded hourly increase by regular weekly hours and 52, then round each displayed amount to cents. Payroll rounding may differ.</p>
+    <p>We hold hours and step constant and exclude overtime, premiums, benefits, deductions, dues and any later raises. The pay scale applies to covered workers regardless of membership. Further COLAs are subject to the February 2028 reopener.</p>
+    <p><a href="https://seiu503.org/member_news/2026-higher-ed-tentative-agreement-summary/">SEIU 503 agreement summary, Articles 4 and 21</a> · <a href="https://www.local083.org/news/2026-10-15-we-have-a-new-contract.html">Local 083 ratification announcement</a></p>
+  </section>
+</main>
+</body>
+</html>
